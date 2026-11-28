@@ -218,7 +218,12 @@
     "hist_ashoka_08",
     "hist_shivaji_10",
     "stat_coastline_07",
-    "geo_nato_09"
+    "geo_nato_09",
+    "geo_canal_panama_15",
+    "pol_languages_17",
+    "hist_panipat_09",
+    "hist_viceroy_11",
+    "hist_bengal_14"
   ],
   "uploads": [
     {
@@ -1863,6 +1868,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-11-28T12:07:23.237Z",
       "answer": "A) वजन बढ़ जाता है (ऑक्सीजन जुड़ने के कारण)"
+    },
+    {
+      "id": "geo_canal_panama_15",
+      "questionIds": [
+        "geo_canal_panama_15",
+        "pol_languages_17",
+        "hist_panipat_09",
+        "hist_viceroy_11",
+        "hist_bengal_14"
+      ],
+      "category": "geopolitics",
+      "topic": "वैश्विक जलमार्ग (Canals)",
+      "title": "प्रशांत महासागर को अटलांटिक महासागर से कौन सी नहर जोड़ती है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b0b4cd611cd492e9d7e5612",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 42,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-11-28T21:52:15.182Z",
+      "answer": "D) पनामा नहर (Panama Canal)"
     }
   ]
 }
