@@ -228,7 +228,12 @@
     "sci_powerhouse_cell_20",
     "pol_emergency_15",
     "math_ratio_09",
-    "hist_congress_12"
+    "hist_congress_12",
+    "stat_tiger_15",
+    "geo_arctic_20",
+    "hist_chauri_15",
+    "stat_volcano_09",
+    "hist_ironman_17"
   ],
   "uploads": [
     {
@@ -1917,6 +1922,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-11-29T12:21:04.395Z",
       "answer": "C) ठोस पदार्थों में (जैसे स्टील में ~5,960 m/s)"
+    },
+    {
+      "id": "stat_tiger_15",
+      "questionIds": [
+        "stat_tiger_15",
+        "geo_arctic_20",
+        "hist_chauri_15",
+        "stat_volcano_09",
+        "hist_ironman_17"
+      ],
+      "category": "static_gk",
+      "topic": "वन्यजीव (Wildlife of India)",
+      "title": "भारत में किस राज्य को 'टाइगर स्टेट' कहा जाता है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b0c9f03dac6e1c4547328d5",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-11-29T21:55:20.532Z",
+      "answer": "D) मध्य प्रदेश (कुल 785 बाघ)"
     }
   ]
 }
