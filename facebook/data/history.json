@@ -223,7 +223,12 @@
     "pol_languages_17",
     "hist_panipat_09",
     "hist_viceroy_11",
-    "hist_bengal_14"
+    "hist_bengal_14",
+    "sci_sound_speed_05",
+    "sci_powerhouse_cell_20",
+    "pol_emergency_15",
+    "math_ratio_09",
+    "hist_congress_12"
   ],
   "uploads": [
     {
@@ -1890,6 +1895,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-11-28T21:52:15.182Z",
       "answer": "D) पनामा नहर (Panama Canal)"
+    },
+    {
+      "id": "sci_sound_speed_05",
+      "questionIds": [
+        "sci_sound_speed_05",
+        "sci_powerhouse_cell_20",
+        "pol_emergency_15",
+        "math_ratio_09",
+        "hist_congress_12"
+      ],
+      "category": "general_science",
+      "topic": "ध्वनि तरंगे (Acoustics & Sound)",
+      "title": "ध्वनि की चाल (Speed of Sound) सबसे तेज किस माध्यम में होती है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b0c186e5063e1ff3a118fdb",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "instagram",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-11-29T12:21:04.395Z",
+      "answer": "C) ठोस पदार्थों में (जैसे स्टील में ~5,960 m/s)"
     }
   ]
 }
