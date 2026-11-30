@@ -233,7 +233,12 @@
     "geo_arctic_20",
     "hist_chauri_15",
     "stat_volcano_09",
-    "hist_ironman_17"
+    "hist_ironman_17",
+    "hist_1857_01",
+    "geo_arctic_20",
+    "stat_lake_05",
+    "stat_volcano_09",
+    "hist_panipat_09"
   ],
   "uploads": [
     {
@@ -1944,6 +1949,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-11-29T21:55:20.532Z",
       "answer": "D) मध्य प्रदेश (कुल 785 बाघ)"
+    },
+    {
+      "id": "hist_1857_01",
+      "questionIds": [
+        "hist_1857_01",
+        "geo_arctic_20",
+        "stat_lake_05",
+        "stat_volcano_09",
+        "hist_panipat_09"
+      ],
+      "category": "history",
+      "topic": "1857 का संग्राम (Revolt of 1857)",
+      "title": "1857 के प्रथम स्वतंत्रता संग्राम की शुरुआत कहां से हुई थी?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b0d83870a0ace4ab4fe52b3",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "instagram",
+      "hookScore": 47,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-11-30T14:09:57.169Z",
+      "answer": "C) मेरठ छावनी (10 मई 1857)"
     }
   ]
 }
