@@ -238,7 +238,12 @@
     "geo_arctic_20",
     "stat_lake_05",
     "stat_volcano_09",
-    "hist_panipat_09"
+    "hist_panipat_09",
+    "math_series_02",
+    "sci_blood_bank_03",
+    "sci_sunlight_time_04",
+    "sci_ant_acid_06",
+    "math_train_01"
   ],
   "uploads": [
     {
@@ -1971,6 +1976,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-11-30T14:09:57.169Z",
       "answer": "C) मेरठ छावनी (10 मई 1857)"
+    },
+    {
+      "id": "math_series_02",
+      "questionIds": [
+        "math_series_02",
+        "sci_blood_bank_03",
+        "sci_sunlight_time_04",
+        "sci_ant_acid_06",
+        "math_train_01"
+      ],
+      "category": "math_quiz",
+      "topic": "संख्या श्रृंखला (Number Series)",
+      "title": "श्रृंखला का अगला पद क्या होगा: 2, 6, 12, 20, 30, ?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b0e527b1bbdeb80cdb6beb2",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-01T04:53:06.484Z",
+      "answer": "D) 42 (अंतर: +4, +6, +8, +10, +12)"
     }
   ]
 }
