@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-12-01T22:59:48.851Z",
+  "date": "2026-12-01",
+  "isRegressionRevert": true,
+  "totalProposalsGenerated": 1,
+  "proposalsApproved": 1,
+  "proposals": [
+    {
+      "key": "shorts.titleStyle",
+      "currentValue": "dynamic_curiosity_hook",
+      "proposedValue": "curiosity_lucent",
+      "hypothesis": "Revert to known-good baseline (curiosity_lucent) following 46% velocity slump.",
+      "expectedEffect": "Stabilize Shorts feed velocity and restore baseline reach.",
+      "confidence": "High (Known Baseline)",
+      "rollbackValue": "dynamic_curiosity_hook"
+    }
+  ],
+  "exploreExploitDistribution": {
+    "exploit": 0.7,
+    "explore": 0.3
+  },
+  "applied": false
+}
