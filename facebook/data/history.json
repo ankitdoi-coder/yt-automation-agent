@@ -243,7 +243,12 @@
     "sci_blood_bank_03",
     "sci_sunlight_time_04",
     "sci_ant_acid_06",
-    "math_train_01"
+    "math_train_01",
+    "stat_coastline_07",
+    "stat_viral_women_26",
+    "stat_lake_05",
+    "pol_article21_03",
+    "stat_gateway_india_30"
   ],
   "uploads": [
     {
@@ -1998,6 +2003,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-01T04:53:06.484Z",
       "answer": "D) 42 (अंतर: +4, +6, +8, +10, +12)"
+    },
+    {
+      "id": "stat_coastline_07",
+      "questionIds": [
+        "stat_coastline_07",
+        "stat_viral_women_26",
+        "stat_lake_05",
+        "pol_article21_03",
+        "stat_gateway_india_30"
+      ],
+      "category": "static_gk",
+      "topic": "तटीय राज्य (Indian Coastline)",
+      "title": "भारत के किस राज्य की समुद्र तट रेखा सबसे लंबी है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b0f3fc687f2452e06a3864a",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "instagram",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-01T21:45:37.023Z",
+      "answer": "D) गुजरात (लगभग 1,600 किमी तटरेखा)"
     }
   ]
 }
