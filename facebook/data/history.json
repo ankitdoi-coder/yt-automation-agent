@@ -248,7 +248,12 @@
     "stat_viral_women_26",
     "stat_lake_05",
     "pol_article21_03",
-    "stat_gateway_india_30"
+    "stat_gateway_india_30",
+    "hist_ashoka_08",
+    "sci_mars_red_13",
+    "sci_ozone_layer_15",
+    "stat_temple_16",
+    "stat_tropic_08"
   ],
   "uploads": [
     {
@@ -2025,6 +2030,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-01T21:45:37.023Z",
       "answer": "D) गुजरात (लगभग 1,600 किमी तटरेखा)"
+    },
+    {
+      "id": "hist_ashoka_08",
+      "questionIds": [
+        "hist_ashoka_08",
+        "sci_mars_red_13",
+        "sci_ozone_layer_15",
+        "stat_temple_16",
+        "stat_tropic_08"
+      ],
+      "category": "history",
+      "topic": "सम्राट अशोक (Emperor Ashoka)",
+      "title": "सम्राट अशोक ने किस युद्ध के बाद बौद्ध धर्म अपनाया था?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b1010727489c4a27cccaca7",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-02T12:36:34.237Z",
+      "answer": "A) कलिंग का युद्ध (Kalinga War - 261 ईसा पूर्व)"
     }
   ]
 }
