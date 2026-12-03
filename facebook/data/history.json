@@ -253,7 +253,12 @@
     "sci_mars_red_13",
     "sci_ozone_layer_15",
     "stat_temple_16",
-    "stat_tropic_08"
+    "stat_tropic_08",
+    "geo_arctic_20",
+    "pol_article32_04",
+    "stat_richest_state_27",
+    "stat_south_ganga_24",
+    "pol_voting_age_14"
   ],
   "uploads": [
     {
@@ -2052,6 +2057,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-02T12:36:34.237Z",
       "answer": "A) कलिंग का युद्ध (Kalinga War - 261 ईसा पूर्व)"
+    },
+    {
+      "id": "geo_arctic_20",
+      "questionIds": [
+        "geo_arctic_20",
+        "pol_article32_04",
+        "stat_richest_state_27",
+        "stat_south_ganga_24",
+        "pol_voting_age_14"
+      ],
+      "category": "geopolitics",
+      "topic": "ध्रुवीय भू-राजनीति (Arctic Council)",
+      "title": "आर्कटिक क्षेत्र में भारत के स्थायी अनुसंधान केंद्र का क्या नाम है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b10d920fcb96cfe33df82d2",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "instagram",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-03T02:52:19.068Z",
+      "answer": "B) हिमाद्रि (Himadri - 2008 में स्थापित)"
     }
   ]
 }
