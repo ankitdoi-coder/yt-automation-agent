@@ -258,7 +258,12 @@
     "pol_article32_04",
     "stat_richest_state_27",
     "stat_south_ganga_24",
-    "pol_voting_age_14"
+    "pol_voting_age_14",
+    "stat_viral_women_26",
+    "stat_richest_state_27",
+    "hist_panipat_09",
+    "stat_gateway_india_30",
+    "hist_maurya_07"
   ],
   "uploads": [
     {
@@ -2079,6 +2084,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-03T02:52:19.068Z",
       "answer": "B) हिमाद्रि (Himadri - 2008 में स्थापित)"
+    },
+    {
+      "id": "stat_viral_women_26",
+      "questionIds": [
+        "stat_viral_women_26",
+        "stat_richest_state_27",
+        "hist_panipat_09",
+        "stat_gateway_india_30",
+        "hist_maurya_07"
+      ],
+      "category": "static_gk",
+      "topic": "भारत के राज्य (Indian States GK)",
+      "title": "भारत में सबसे खूबसूरत लड़कियाँ कौन से राज्य में है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b119cc322721a9c52f7e727",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 44,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-03T16:47:36.389Z",
+      "answer": "D) हिमाचल प्रदेश"
     }
   ]
 }
