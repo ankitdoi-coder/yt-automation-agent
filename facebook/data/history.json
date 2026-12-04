@@ -263,7 +263,12 @@
     "stat_richest_state_27",
     "hist_panipat_09",
     "stat_gateway_india_30",
-    "hist_maurya_07"
+    "hist_maurya_07",
+    "stat_longest_epic_29",
+    "hist_jallianwala_04",
+    "pol_preamble_09",
+    "hist_ironman_17",
+    "hist_ink_13"
   ],
   "uploads": [
     {
@@ -2106,6 +2111,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-03T16:47:36.389Z",
       "answer": "D) हिमाचल प्रदेश"
+    },
+    {
+      "id": "stat_longest_epic_29",
+      "questionIds": [
+        "stat_longest_epic_29",
+        "hist_jallianwala_04",
+        "pol_preamble_09",
+        "hist_ironman_17",
+        "hist_ink_13"
+      ],
+      "category": "static_gk",
+      "topic": "भारतीय संस्कृति (Indian Epics & Literature)",
+      "title": "दुनिया का सबसे बड़ा महाकाव्य कौन सा है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b1244698de9125325173b90",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "instagram",
+      "hookScore": 44,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-04T04:42:18.970Z",
+      "answer": "B) महाभारत (1 लाख+ श्लोक)"
     }
   ]
 }
