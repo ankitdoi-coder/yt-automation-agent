@@ -268,7 +268,12 @@
     "hist_jallianwala_04",
     "pol_preamble_09",
     "hist_ironman_17",
-    "hist_ink_13"
+    "hist_ink_13",
+    "hist_viceroy_11",
+    "hist_panipat_09",
+    "stat_waterfall_10",
+    "geo_island_13",
+    "stat_south_ganga_24"
   ],
   "uploads": [
     {
@@ -2133,6 +2138,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-04T04:42:18.970Z",
       "answer": "B) महाभारत (1 लाख+ श्लोक)"
+    },
+    {
+      "id": "hist_viceroy_11",
+      "questionIds": [
+        "hist_viceroy_11",
+        "hist_panipat_09",
+        "stat_waterfall_10",
+        "geo_island_13",
+        "stat_south_ganga_24"
+      ],
+      "category": "history",
+      "topic": "भारत की आजादी (Independence 1947)",
+      "title": "15 अगस्त 1947 को भारत की आजादी के समय वायसराय कौन था?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b13399592f608f4d3e5f83e",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 45,
+      "hookFormula": "The Clock",
+      "uploadedAt": "2026-12-04T22:08:52.792Z",
+      "answer": "B) लॉर्ड माउंटबेटन (अंतिम ब्रिटिश वायसराय)"
     }
   ]
 }
