@@ -278,7 +278,12 @@
     "pol_cj_term_07",
     "sci_ozone_layer_15",
     "pol_father_01",
-    "geo_border_14"
+    "geo_border_14",
+    "stat_notes_20",
+    "geo_space_11",
+    "stat_notes_19",
+    "stat_cleanest_city_28",
+    "stat_south_ganga_24"
   ],
   "uploads": [
     {
@@ -2187,6 +2192,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-05T12:24:44.374Z",
       "answer": "D) 6 वर्ष (प्रत्येक 2 वर्ष में 1/3 सदस्य सेवानिवृत्त)"
+    },
+    {
+      "id": "stat_notes_20",
+      "questionIds": [
+        "stat_notes_20",
+        "geo_space_11",
+        "stat_notes_19",
+        "stat_cleanest_city_28",
+        "stat_south_ganga_24"
+      ],
+      "category": "static_gk",
+      "topic": "भारतीय मुद्रा (Indian Currency)",
+      "title": "₹200 के नए नोट के पीछे किसका चित्र अंकित है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b14895793f1828dcc300521",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-05T22:00:43.588Z",
+      "answer": "B) सांची का स्तूप (मध्य प्रदेश)"
     }
   ]
 }
