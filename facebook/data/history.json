@@ -283,7 +283,12 @@
     "geo_space_11",
     "stat_notes_19",
     "stat_cleanest_city_28",
-    "stat_south_ganga_24"
+    "stat_south_ganga_24",
+    "sci_sunlight_time_04",
+    "hist_bengal_14",
+    "stat_lake_05",
+    "geo_brics_18",
+    "stat_notes_19"
   ],
   "uploads": [
     {
@@ -2214,6 +2219,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-05T22:00:43.588Z",
       "answer": "B) सांची का स्तूप (मध्य प्रदेश)"
+    },
+    {
+      "id": "sci_sunlight_time_04",
+      "questionIds": [
+        "sci_sunlight_time_04",
+        "hist_bengal_14",
+        "stat_lake_05",
+        "geo_brics_18",
+        "stat_notes_19"
+      ],
+      "category": "general_science",
+      "topic": "सौरमंडल और प्रकाश (Light & Optics)",
+      "title": "सूर्य के प्रकाश को पृथ्वी तक पहुंचने में कितना समय लगता है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b15531afc34cca103baa832",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "instagram",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-06T12:21:27.379Z",
+      "answer": "A) लगभग 8 मिनट 20 सेकंड (लगभग 500 सेकंड)"
     }
   ]
 }
