@@ -288,7 +288,12 @@
     "hist_bengal_14",
     "stat_lake_05",
     "geo_brics_18",
-    "stat_notes_19"
+    "stat_notes_19",
+    "math_ratio_09",
+    "stat_notes_21",
+    "math_cube_07",
+    "pol_duties_16",
+    "sci_vitaminc_08"
   ],
   "uploads": [
     {
@@ -2241,6 +2246,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-06T12:21:27.379Z",
       "answer": "A) लगभग 8 मिनट 20 सेकंड (लगभग 500 सेकंड)"
+    },
+    {
+      "id": "math_ratio_09",
+      "questionIds": [
+        "math_ratio_09",
+        "stat_notes_21",
+        "math_cube_07",
+        "pol_duties_16",
+        "sci_vitaminc_08"
+      ],
+      "category": "math_quiz",
+      "topic": "अनुपात एवं समानुपात (Ratio & Proportion)",
+      "title": "यदि A:B = 2:3 और B:C = 4:5 है, तो A:B:C क्या होगा?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b15db519576f9ddd07279ed",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-06T22:03:30.704Z",
+      "answer": "C) 8:12:15 (2×4 : 3×4 : 3×5)"
     }
   ]
 }
