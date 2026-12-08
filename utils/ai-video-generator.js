@@ -136,6 +136,11 @@ class AIVideoGenerator {
 
     const attempts = [];
 
+    // Sticky provider: once a real TTS provider succeeds within this generator
+    // instance, keep using the SAME voice for every slide of the same video so
+    // Q1 and Q4 never sound like different narrators.
+    const preferred = this._preferredTtsProvider;
+
     // 1. ElevenLabs: primary highest quality neural voice (Raju, Viraj, Adam)
     if (this.elevenLabsApiKey && this.elevenLabsVoiceId && (!this._ttsCooldowns.elevenlabs || (now - this._ttsCooldowns.elevenlabs > cooldownMs))) {
       attempts.push({
@@ -238,6 +243,19 @@ class AIVideoGenerator {
 
     attempts.push({ provider: 'simulation', model: null, run: () => this.simulateTTSGeneration(text, outputPath) });
 
+    // If a provider already won for this video, try it FIRST so every slide
+    // reuses the identical voice. Other providers remain as last-resort fallback
+    // only (never silently switching voices mid-video unless the sticky one is
+    // completely exhausted).
+    if (preferred) {
+      const preferredIdx = attempts.findIndex(a => a.provider === preferred);
+      if (preferredIdx > 0) {
+        const [preferredAttempt] = attempts.splice(preferredIdx, 1);
+        attempts.unshift(preferredAttempt);
+      }
+      this.logger.info(`TTS sticky provider active: ${preferred}`);
+    }
+
     for (const attempt of attempts) {
       try {
         const generatedPath = await attempt.run();
@@ -256,6 +274,12 @@ class AIVideoGenerator {
           this.logger.warn(`TTS provider ${attempt.provider} produced no usable audio; falling back`);
           continue;
         }
+        // Pin the winning REAL provider so the rest of this video stays in the same voice.
+        // Never pin the simulation provider (means all real providers failed) so a later
+        // slide can still recover to a real voice.
+        if (attempt.provider !== 'simulation') {
+          this._preferredTtsProvider = attempt.provider;
+        }
         this.logger.info(`TTS generation complete via ${attempt.provider}`);
         return generatedPath;
       } catch (error) {
@@ -263,6 +287,10 @@ class AIVideoGenerator {
         this.logger.warn(`TTS attempt via ${attempt.provider} failed; trying next provider: ${error && error.message ? error.message : error}`);
       }
     }
+
+    // All providers (including the sticky one) failed for this slide: clear the
+    // pin so the next slide can re-probe from the top instead of staying wedged.
+    this._preferredTtsProvider = null;
 
     this.lastNarrationResult = {
       status: 'failed', path: null, provider: 'none', model: null, externalTaskId: null,
@@ -1277,7 +1305,7 @@ class AIVideoGenerator {
       const imageAssets = await this.filterImageAssets(visualAssets);
       const slides = this.buildSlideData(script, imageAssets);
       const unifiedShortQuiz = isShort && script.quiz?.questions?.length &&
-        !script.quizVisuals && process.env.QUIZ_TEMPLATE !== 'legacy';
+        !script.quizVisuals && process.env.QUIZ_TEMPLATE !== 'legacy' && process.env.QUIZ_THEME !== 'legacy';
       let unifiedQuizSlides = null;
       if (unifiedShortQuiz) {
         const { renderQuizBatch } = require('../quiz-renderer');

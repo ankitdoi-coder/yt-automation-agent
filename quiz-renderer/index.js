@@ -1,7 +1,9 @@
 'use strict';
 
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
+const { pathToFileURL } = require('url');
 const { chromium } = require('playwright');
 
 const {
@@ -12,10 +14,24 @@ const {
 } = require('./adapter');
 const { PROFILES, resolveProfile } = require('./profiles');
 const { FONT_MANIFEST, FONTS_DIR } = require('./scripts/download-fonts');
+const defaultBrand = require('./brand.config');
 
 const ASSETS_DIR = path.join(__dirname, 'assets');
 const TEMPLATES_DIR = path.join(__dirname, 'templates');
+const BRIGHT_DIR = path.join(TEMPLATES_DIR, 'bright-mcq');
 const FIT_TEXT_PATH = path.join(__dirname, 'fit-text.js');
+const BRIGHT_FIT_TEXT_PATH = path.join(__dirname, 'bright-fit-text.js');
+
+const BRIGHT_FONT_MANIFEST = [
+  { family: 'NSD', weight: 700, file: 'NotoSansDevanagari-Bold.woff2' },
+  { family: 'NSD', weight: 800, file: 'NotoSansDevanagari-ExtraBold.woff2' },
+  { family: 'Pop', weight: 700, file: 'Poppins-Bold.woff2' },
+  { family: 'Pop', weight: 800, file: 'Poppins-ExtraBold.woff2' },
+];
+
+function resolveTheme(options = {}) {
+  return String(options.theme || process.env.QUIZ_THEME || 'bright-mcq').trim().toLowerCase();
+}
 
 const UNICODE_RANGES = {
   devanagari:
@@ -56,8 +72,9 @@ let cachedResources = null;
 function loadCachedResources() {
   if (cachedResources) return cachedResources;
 
-  // 1. Offline @font-face CSS from local .woff2 files
+  // 1. Offline @font-face CSS from local .woff2 files (base64 + file:// variants)
   const fontFaceBlocks = [];
+  const fileFontFaceBlocks = [];
   for (const entry of FONT_MANIFEST) {
     const fontPath = path.join(FONTS_DIR, entry.file);
     if (!fs.existsSync(fontPath)) {
@@ -66,6 +83,7 @@ function loadCachedResources() {
       );
     }
     const b64 = fs.readFileSync(fontPath).toString('base64');
+    const fileHref = pathToFileURL(fontPath).href;
     const unicodeRange = UNICODE_RANGES[entry.subset] || UNICODE_RANGES.latin;
     fontFaceBlocks.push(
       `@font-face {\n` +
@@ -77,10 +95,21 @@ function loadCachedResources() {
         `  unicode-range: ${unicodeRange};\n` +
         `}`
     );
+    fileFontFaceBlocks.push(
+      `@font-face {\n` +
+        `  font-family: '${entry.family}';\n` +
+        `  font-style: normal;\n` +
+        `  font-display: block;\n` +
+        `  font-weight: ${entry.weight};\n` +
+        `  src: url('${fileHref}') format('woff2');\n` +
+        `  unicode-range: ${unicodeRange};\n` +
+        `}`
+    );
   }
   const fontCss = fontFaceBlocks.join('\n');
+  const fileFontCss = fileFontFaceBlocks.join('\n');
 
-  // 2. Static PNG assets as base64 data URIs
+  // 2. Static PNG assets as base64 data URIs (+ file:// URLs for local batch rendering)
   const assetFiles = {
     bgGlobeBlue: 'bg-globe-blue.png',
     logoExamiq: 'logo-examiq.png',
@@ -93,6 +122,7 @@ function loadCachedResources() {
   };
 
   const assets = {};
+  const fileAssets = {};
   for (const [key, filename] of Object.entries(assetFiles)) {
     const assetPath = path.join(ASSETS_DIR, filename);
     if (!fs.existsSync(assetPath)) {
@@ -101,6 +131,7 @@ function loadCachedResources() {
       );
     }
     assets[key] = `data:image/png;base64,${fs.readFileSync(assetPath).toString('base64')}`;
+    fileAssets[key] = pathToFileURL(assetPath).href;
   }
 
   // 3. Templates + base.css + fit-text.js
@@ -109,13 +140,44 @@ function loadCachedResources() {
   const answerTemplate = fs.readFileSync(path.join(TEMPLATES_DIR, 'quiz-answer.html'), 'utf8');
   const fitTextScript = fs.readFileSync(FIT_TEXT_PATH, 'utf8');
 
+  // 4. bright-mcq resources (fonts, CSS, HTML, fit-text)
+  const brightFontFaceBlocks = [];
+  const brightFileFontFaceBlocks = [];
+  for (const entry of BRIGHT_FONT_MANIFEST) {
+    const fontPath = path.join(FONTS_DIR, entry.file);
+    if (!fs.existsSync(fontPath)) {
+      throw new Error(`Missing bright-mcq font "${fontPath}".`);
+    }
+    const b64 = fs.readFileSync(fontPath).toString('base64');
+    const fileHref = pathToFileURL(fontPath).href;
+    brightFontFaceBlocks.push(
+      `@font-face { font-family: "${entry.family}"; font-weight: ${entry.weight}; font-display: block; src: url("data:font/woff2;base64,${b64}") format("woff2"); }`
+    );
+    brightFileFontFaceBlocks.push(
+      `@font-face { font-family: "${entry.family}"; font-weight: ${entry.weight}; font-display: block; src: url("${fileHref}") format("woff2"); }`
+    );
+  }
+  const brightFontCss = brightFontFaceBlocks.join('\n');
+  const brightFileFontCss = brightFileFontFaceBlocks.join('\n');
+  const rawBrightCss = fs.readFileSync(path.join(BRIGHT_DIR, 'bright.css'), 'utf8');
+  const brightCss = rawBrightCss.replace(/^@font-face[^\n]*\n?/gm, '');
+  const brightHtml = fs.readFileSync(path.join(BRIGHT_DIR, 'bright.html'), 'utf8');
+  const brightFitTextScript = fs.readFileSync(BRIGHT_FIT_TEXT_PATH, 'utf8');
+
   cachedResources = {
     fontCss,
+    fileFontCss,
     assets,
+    fileAssets,
     baseCss,
     questionTemplate,
     answerTemplate,
     fitTextScript,
+    brightFontCss,
+    brightFileFontCss,
+    brightCss,
+    brightHtml,
+    brightFitTextScript,
   };
   return cachedResources;
 }
@@ -205,10 +267,121 @@ function buildOptionsHtml(options, fitBounds) {
     .join('\n');
 }
 
+function buildBrightSlideHtml(kind, item, profile, options = {}) {
+  const res = loadCachedResources();
+  const useFileUrls = Boolean(options.useFileUrls);
+  const activeFontCss = useFileUrls ? res.brightFileFontCss : res.brightFontCss;
+  const brand = { ...defaultBrand, ...(options.brand || {}) };
+  if (item.channelName) brand.channelName = item.channelName;
+
+  const isA = kind === 'answer';
+  const tx = (profile.width - 1080 * profile.scale) / 2;
+  const optPositions = [0, 1, 2, 3]
+    .map((i) => `#opt${i}{top:calc((var(--opt-y) + ${i} * var(--opt-pitch))*1px)}`)
+    .join('');
+
+  const opts = item.options
+    .slice(0, 4)
+    .map((o, i) => {
+      const cls = `opt abs${isA && i === item.answerIndex ? ' correct' : ''}`;
+      return (
+        `<div id="opt${i}" class="${cls}">` +
+        `<div class="l px">${LETTERS[i]}</div>` +
+        `<div class="t"><span data-fit data-single-line data-min="36" data-max="50">${escapeHtml(o)}</span></div>` +
+        `</div>`
+      );
+    })
+    .join('');
+
+  const subText = [item.partLabel, item.seriesLabel].filter(Boolean).join(' | ');
+  const subpill = subText
+    ? `<div id="subpill" class="abs"><span data-fit data-single-line data-min="28" data-max="44">${escapeHtml(subText)}</span></div>`
+    : '';
+
+  const words = String(brand.channelName || 'Exam IQ Bharat').trim().split(/\s+/);
+  const nameHtml = words
+    .map((w, i) => `<span class="w${Math.min(i + 1, 3)}">${escapeHtml(w)}</span>`)
+    .join(' ');
+
+  let logo = `<div class="logo px">${escapeHtml((words[0] && words[0][0]) || 'E')}</div>`;
+  if (brand.logoPath && fs.existsSync(brand.logoPath)) {
+    if (useFileUrls) {
+      logo = `<img src="${pathToFileURL(brand.logoPath).href}" alt="">`;
+    } else {
+      const ext = path.extname(brand.logoPath).toLowerCase();
+      const mime = ext === '.jpg' || ext === '.jpeg' ? 'image/jpeg' : ext === '.webp' ? 'image/webp' : 'image/png';
+      const b64 = fs.readFileSync(brand.logoPath).toString('base64');
+      logo = `<img src="data:${mime};base64,${b64}" alt="">`;
+    }
+  }
+
+  const subscribed = brand.showSubscribedPill
+    ? `<div id="subd" class="abs">${escapeHtml(brand.subscribedText || 'Subscribed')}<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>`
+    : '';
+
+  const mode = brand.progressMode || 'static';
+  const bar = !isA && mode !== 'off'
+    ? `<div id="bar" class="abs${mode === 'timer' ? ' anim' : ''}" style="--dur:${Number(brand.timerSeconds) || 10}s"><i></i></div>`
+    : '';
+
+  const expl = isA && brand.showExplanation && item.explanation
+    ? `<div id="expl" class="abs"><div data-fit data-truncate data-min="30" data-max="46">${escapeHtml(item.explanation)}</div></div>`
+    : '';
+
+  const qNoStr = String(item.qNo);
+  const digits = qNoStr.length;
+  const badgeFs = digits === 1 ? 52 : digits === 2 ? 40 : 30;
+
+  let extraStageCss = '';
+  if (options.backgroundDataUri) {
+    const bgUri = resolveBackgroundDataUri(options.backgroundDataUri, '');
+    if (bgUri) {
+      extraStageCss = `#stage{background:linear-gradient(180deg,rgba(11,31,58,.68),rgba(14,143,160,.58)),url('${bgUri}') center/cover no-repeat !important;}`;
+    }
+  }
+  if (profile.name === 'feed-1x1' || profile.name === 'feed-4x5') {
+    extraStageCss += `#ring1{display:none;}`;
+  }
+
+  const map = {
+    W: profile.width,
+    H: profile.height,
+    TX: tx,
+    TY: profile.offsetY,
+    SCALE: profile.scale,
+    SLIDE: kind,
+    PROGRESS: brand.progressPct ?? 18,
+    OPT_POSITIONS: optPositions,
+    OPTIONS: opts,
+    SUBPILL: subpill,
+    SUBSCRIBED: subscribed,
+    BAR: bar,
+    EXPL: expl,
+    LOGO: logo,
+    CHANNEL: nameHtml,
+    SUBJECT: escapeHtml(item.subject),
+    QUESTION: formatHighlightHtml(item.question),
+    QNO: escapeHtml(qNoStr),
+    BADGE_FS: badgeFs,
+  };
+
+  let html = res.brightHtml
+    .replace('<link rel="stylesheet" href="bright.css">', `<style>${activeFontCss}\n${res.brightCss}\n${extraStageCss}</style>`)
+    .replace('</body>', `<script>${res.brightFitTextScript}</script></body>`);
+
+  return html.replace(/\{\{(\w+)\}\}/g, (_, k) => (k in map ? String(map[k]) : ''));
+}
+
 function buildSlideHtml(kind, item, profile, options = {}) {
+  if (resolveTheme(options) === 'bright-mcq') {
+    return buildBrightSlideHtml(kind, item, profile, options);
+  }
   const res = loadCachedResources();
   const fitBounds = PROFILE_FIT_BOUNDS[profile.name] || PROFILE_FIT_BOUNDS['shorts-9x16'];
-  const bgDataUri = resolveBackgroundDataUri(options.backgroundDataUri, res.assets.bgGlobeBlue);
+  const useFileUrls = Boolean(options.useFileUrls);
+  const activeAssets = useFileUrls ? res.fileAssets : res.assets;
+  const activeFontCss = useFileUrls ? res.fileFontCss : res.fontCss;
+  const bgDataUri = resolveBackgroundDataUri(options.backgroundDataUri, activeAssets.bgGlobeBlue);
   const showCta = profile.showCtaButtons ? 'true' : 'false';
   const stageInlineStyle =
     profile.scale !== 1 || profile.offsetY !== 0
@@ -221,7 +394,7 @@ function buildSlideHtml(kind, item, profile, options = {}) {
   const hasTopicClass = item.part ? 'has-part' : 'no-part';
 
   const commonReplacements = {
-    '{{FONT_CSS}}': res.fontCss,
+    '{{FONT_CSS}}': activeFontCss,
     '{{BASE_CSS}}': res.baseCss,
     '{{FIT_TEXT_JS}}': res.fitTextScript,
     '{{PROFILE}}': escapeHtml(profile.name),
@@ -229,10 +402,10 @@ function buildSlideHtml(kind, item, profile, options = {}) {
     '{{STAGE_STYLE}}': stageInlineStyle,
     '{{TOPIC_PART_CLASS}}': hasTopicClass,
     '{{ASSET_BG_GLOBE_BLUE}}': bgDataUri,
-    '{{ASSET_LOGO_EXAMIQ}}': res.assets.logoExamiq,
-    '{{ASSET_BTN_SUBSCRIBE}}': res.assets.btnSubscribe,
-    '{{ASSET_BTN_INSTAGRAM}}': res.assets.btnInstagram,
-    '{{ASSET_FOOTER_BAR}}': res.assets.footerBar,
+    '{{ASSET_LOGO_EXAMIQ}}': activeAssets.logoExamiq,
+    '{{ASSET_BTN_SUBSCRIBE}}': activeAssets.btnSubscribe,
+    '{{ASSET_BTN_INSTAGRAM}}': activeAssets.btnInstagram,
+    '{{ASSET_FOOTER_BAR}}': activeAssets.footerBar,
     '{{SUBJECT}}': escapeHtml(item.subject),
     '{{SUBJECT_SUB_HTML}}': subjectSubHtml,
     '{{PART_BADGE_HTML}}': buildPartBadgeHtml(item.part),
@@ -241,7 +414,7 @@ function buildSlideHtml(kind, item, profile, options = {}) {
   if (kind === 'question') {
     return applyTemplateTokens(res.questionTemplate, {
       ...commonReplacements,
-      '{{ASSET_BANNER_GK_QUIZ}}': res.assets.bannerGkQuiz,
+      '{{ASSET_BANNER_GK_QUIZ}}': activeAssets.bannerGkQuiz,
       '{{Q_NO}}': escapeHtml(String(item.qNo)),
       '{{QUESTION_HTML}}': formatHighlightHtml(item.question),
       '{{OPTIONS_HTML}}': buildOptionsHtml(item.options, fitBounds),
@@ -257,8 +430,8 @@ function buildSlideHtml(kind, item, profile, options = {}) {
 
   return applyTemplateTokens(res.answerTemplate, {
     ...commonReplacements,
-    '{{ASSET_BADGE_CORRECT_ANSWER}}': res.assets.badgeCorrectAnswer,
-    '{{ASSET_ICON_BULB}}': res.assets.iconBulb,
+    '{{ASSET_BADGE_CORRECT_ANSWER}}': activeAssets.badgeCorrectAnswer,
+    '{{ASSET_ICON_BULB}}': activeAssets.iconBulb,
     '{{ANSWER_VALUE_HTML}}': formatHighlightHtml(answerText),
     '{{EXPLANATION_HTML}}': formatHighlightHtml(item.explanation || ''),
     '{{FIT_ANS_MAX}}': String(fitBounds.answer.max),
@@ -332,6 +505,11 @@ async function fitAndWaitPage(page) {
       }
     }
 
+    if (typeof window.__fitAll === 'function') {
+      const warnings = window.__fitAll();
+      const qNoText = document.querySelector('[data-qno]')?.textContent ?? null;
+      return { warnings, fitted: [], qNoText };
+    }
     if (window.QuizFitText && typeof window.QuizFitText.fitQuizElements === 'function') {
       return window.QuizFitText.fitQuizElements(document);
     }
@@ -370,246 +548,16 @@ async function renderSingleSlideOnPage(page, html, profile, cdpSession = null) {
   return {
     png,
     warnings: Array.isArray(fitResult?.warnings) ? fitResult.warnings : [],
-  };
-}
-
-function buildUnifiedShellHtml(item, profile, options = {}) {
-  const res = loadCachedResources();
-  const fitBounds = PROFILE_FIT_BOUNDS[profile.name] || PROFILE_FIT_BOUNDS['shorts-9x16'];
-  const bgDataUri = resolveBackgroundDataUri(options.backgroundDataUri, res.assets.bgGlobeBlue);
-  const showCta = profile.showCtaButtons ? 'true' : 'false';
-  const stageInlineStyle =
-    profile.scale !== 1 || profile.offsetY !== 0
-      ? `--scale: ${profile.scale}; --offset-y: ${profile.offsetY}px;`
-      : '';
-  const answerLetter = LETTERS[item.answerIndex];
-  const answerText = `${answerLetter}. ${item.options[item.answerIndex]}`;
-
-  return `<!DOCTYPE html>
-<html lang="hi" data-profile="${escapeHtml(profile.name)}" data-show-cta="${showCta}">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <style>
-${res.fontCss}
-${res.baseCss}
-[data-slide-kind="question"] .mode-answer { display: none; }
-[data-slide-kind="answer"] .mode-question { display: none; }
-  </style>
-</head>
-<body data-slide-kind="question">
-  <div class="canvas">
-    <img class="bg-layer" src="${bgDataUri}" alt="" />
-    <div class="stage" style="${stageInlineStyle}">
-      <img class="logo-img" src="${res.assets.logoExamiq}" alt="ExamIQ Bharat" />
-      <div class="logo-tagline">सही तैयारी<br>सफलता की गारंटी</div>
-
-      <div class="topic-brush ${item.part ? 'has-part' : 'no-part'}">
-        <svg class="topic-brush-svg" viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="yellowBrushGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#FFE424"/>
-              <stop offset="60%" stop-color="#FAD405"/>
-              <stop offset="100%" stop-color="#F0C000"/>
-            </linearGradient>
-            <filter id="brushShadow" x="-10%" y="-15%" width="120%" height="135%">
-              <feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000B24" flood-opacity="0.5"/>
-            </filter>
-          </defs>
-          <path filter="url(#brushShadow)" fill="url(#yellowBrushGrad)" d="
-            M 56,28 L 190,20 L 360,16 L 542,22
-            L 568,36 L 548,46 L 584,62 L 560,78
-            L 590,98 L 562,118 L 586,140 L 552,158
-            L 570,180 L 520,192 L 320,198 L 88,196
-            L 40,182 L 62,164 L 22,148 L 48,128
-            L 14,108 L 46,88 L 18,68 L 54,50 Z
-          "/>
-        </svg>
-        <div class="topic-text">
-          <span class="topic-main">${escapeHtml(item.subject)}</span>
-          <span class="topic-sub" style="${item.subjectSub ? '' : 'display: none;'}">${escapeHtml(item.subjectSub || '')}</span>
-        </div>
-      </div>
-
-      <div id="part-slot">${buildPartBadgeHtml(item.part)}</div>
-
-      <div class="mode-question">
-        <img class="gk-banner" src="${res.assets.bannerGkQuiz}" alt="GK Quiz" />
-        <div class="q-pill">Q.${escapeHtml(String(item.qNo))}</div>
-        <div class="q-card">
-          <div class="q-text"
-               data-fit="question"
-               data-fit-max="${fitBounds.question.max}"
-               data-fit-min="${fitBounds.question.min}"
-               data-fit-min-hard="${fitBounds.question.minHard}"
-               data-fit-max-lines="${fitBounds.question.maxLines}">${formatHighlightHtml(item.question)}</div>
-        </div>
-        <div class="options-list">
-          ${buildOptionsHtml(item.options, fitBounds)}
-        </div>
-      </div>
-
-      <div class="mode-answer">
-        <img class="correct-banner" src="${res.assets.badgeCorrectAnswer}" alt="Correct Answer" />
-        <div class="ans-pill">Answer:</div>
-        <div class="ans-box">
-          <svg class="ans-burst ans-burst-left" viewBox="0 0 90 76" aria-hidden="true">
-            <path d="M 46,24 L 30,6" stroke="#FAD606" stroke-width="7" stroke-linecap="round"/>
-            <path d="M 32,42 L 8,30" stroke="#FAD606" stroke-width="7" stroke-linecap="round"/>
-            <path d="M 34,62 L 10,60" stroke="#FAD606" stroke-width="7" stroke-linecap="round"/>
-          </svg>
-          <svg class="ans-burst ans-burst-right" viewBox="0 0 90 76" aria-hidden="true">
-            <path d="M 46,24 L 30,6" stroke="#FAD606" stroke-width="7" stroke-linecap="round"/>
-            <path d="M 32,42 L 8,30" stroke="#FAD606" stroke-width="7" stroke-linecap="round"/>
-            <path d="M 34,62 L 10,60" stroke="#FAD606" stroke-width="7" stroke-linecap="round"/>
-          </svg>
-          <div class="ans-value"
-               data-fit="answer"
-               data-fit-max="${fitBounds.answer.max}"
-               data-fit-min="${fitBounds.answer.min}">${formatHighlightHtml(answerText)}</div>
-        </div>
-        <div class="expl-pill">
-          <img class="expl-bulb" src="${res.assets.iconBulb}" alt="" />
-          <span class="expl-pill-label">Explanation:</span>
-        </div>
-        <div class="expl-card">
-          <div class="expl-text"
-               data-fit="explanation"
-               data-fit-max="${fitBounds.explanation.max}"
-               data-fit-min="${fitBounds.explanation.min}">${formatHighlightHtml(item.explanation || '')}</div>
-        </div>
-      </div>
-
-      <div class="cta-row">
-        <img class="cta-subscribe" src="${res.assets.btnSubscribe}" alt="Subscribe" />
-        <div class="cta-divider"></div>
-        <img class="cta-instagram" src="${res.assets.btnInstagram}" alt="Follow On Instagram" />
-      </div>
-
-      <img class="footer-bar" src="${res.assets.footerBar}" alt="ExamIQ Bharat" />
-    </div>
-  </div>
-  <script>
-${res.fitTextScript}
-  </script>
-</body>
-</html>`;
-}
-
-async function renderPairOnSharedShell(page, item, profile, options, shellInitialized, cdpSession = null) {
-  const fitBounds = PROFILE_FIT_BOUNDS[profile.name] || PROFILE_FIT_BOUNDS['shorts-9x16'];
-  if (!shellInitialized) {
-    const shellHtml = buildUnifiedShellHtml(item, profile, options);
-    await page.setContent(shellHtml, { waitUntil: 'domcontentloaded' });
-  }
-
-  const answerLetter = LETTERS[item.answerIndex];
-  const answerText = `${answerLetter}. ${item.options[item.answerIndex]}`;
-
-  const qFit = await page.evaluate(
-    async ({ subject, subjectSub, partHtml, hasPart, qNo, questionHtml, optionsHtmls, answerHtml, explHtml, isFirst }) => {
-      if (isFirst) {
-        if (document.fonts && document.fonts.ready) await document.fonts.ready;
-        await Promise.all(
-          Array.from(document.images || []).map((img) =>
-            img.complete
-              ? typeof img.decode === 'function'
-                ? img.decode().catch(() => {})
-                : Promise.resolve()
-              : new Promise((resolve) => {
-                  img.addEventListener('load', resolve, { once: true });
-                  img.addEventListener('error', resolve, { once: true });
-                })
-          )
-        );
-      } else {
-        const topicBrush = document.querySelector('.topic-brush');
-        if (topicBrush) {
-          topicBrush.classList.toggle('has-part', hasPart);
-          topicBrush.classList.toggle('no-part', !hasPart);
-        }
-        const topicMainEl = document.querySelector('.topic-main');
-        if (topicMainEl) topicMainEl.textContent = subject;
-        const topicSubEl = document.querySelector('.topic-sub');
-        if (topicSubEl) {
-          topicSubEl.textContent = subjectSub;
-          topicSubEl.style.display = subjectSub ? '' : 'none';
-        }
-        const partSlot = document.getElementById('part-slot');
-        if (partSlot) partSlot.innerHTML = partHtml;
-        const qPill = document.querySelector('.q-pill');
-        if (qPill) qPill.textContent = `Q.${qNo}`;
-        const qText = document.querySelector('.q-text');
-        if (qText) {
-          qText.style.fontSize = '';
-          qText.innerHTML = questionHtml;
-        }
-        const optEls = document.querySelectorAll('.option-text');
-        optEls.forEach((el, idx) => {
-          el.style.fontSize = '';
-          el.style.whiteSpace = '';
-          el.style.lineHeight = '';
-          el.innerHTML = optionsHtmls[idx] || '';
-        });
-        const ansVal = document.querySelector('.ans-value');
-        if (ansVal) {
-          ansVal.style.fontSize = '';
-          ansVal.innerHTML = answerHtml;
-        }
-        const explText = document.querySelector('.expl-text');
-        if (explText) {
-          explText.style.fontSize = '';
-          explText.innerHTML = explHtml;
-        }
-      }
-
-      document.body.setAttribute('data-slide-kind', 'question');
-      for (const selector of ['.topic-main', '.topic-sub']) {
-        const topicEl = document.querySelector(selector);
-        if (topicEl) {
-          topicEl.style.fontSize = '';
-          let fs = parseFloat(window.getComputedStyle(topicEl).fontSize) || 76;
-          while (topicEl.scrollWidth > topicEl.clientWidth + 1 && fs > 22) {
-            fs -= 2;
-            topicEl.style.fontSize = fs + 'px';
-          }
-        }
-      }
-      return window.QuizFitText.fitQuizElements(document);
-    },
-    {
-      subject: item.subject,
-      subjectSub: item.subjectSub || '',
-      partHtml: buildPartBadgeHtml(item.part),
-      hasPart: Boolean(item.part),
-      qNo: String(item.qNo),
-      questionHtml: formatHighlightHtml(item.question),
-      optionsHtmls: item.options.map((o) => formatHighlightHtml(o)),
-      answerHtml: formatHighlightHtml(answerText),
-      explHtml: formatHighlightHtml(item.explanation || ''),
-      isFirst: !shellInitialized,
-    }
-  );
-
-  const questionPng = await captureSlidePng(page, cdpSession, profile);
-
-  const aFit = await page.evaluate(() => {
-    document.body.setAttribute('data-slide-kind', 'answer');
-    return window.QuizFitText.fitQuizElements(document);
-  });
-
-  const answerPng = await captureSlidePng(page, cdpSession, profile);
-
-  return {
-    questionPng,
-    answerPng,
-    warnings: [...(qFit?.warnings || []), ...(aFit?.warnings || [])],
-    fitBounds,
+    qNoText: fitResult?.qNoText ?? null,
   };
 }
 
 async function renderQuizSlides(quizItem, options = {}) {
-  const item = normalizeQuizItem(quizItem, options.context);
+  const ctx = {
+    ...(options.context || {}),
+    ...(options.qNo !== undefined ? { qNo: options.qNo } : {}),
+  };
+  const item = normalizeQuizItem(quizItem, ctx);
   const profile = resolveProfile(options.profile, options);
 
   const qHtml = buildSlideHtml('question', item, profile, options);
@@ -647,13 +595,15 @@ async function renderQuizSlides(quizItem, options = {}) {
       console.warn(`[quiz-renderer] ${w}`);
     }
 
-    if (options.questionOutPath) {
-      fs.mkdirSync(path.dirname(options.questionOutPath), { recursive: true });
-      fs.writeFileSync(options.questionOutPath, qRes.png);
+    const qOut = options.questionOutPath || (options.outDir ? path.join(options.outDir, `${options.prefix || 'slide'}_q.png`) : null);
+    const aOut = options.answerOutPath || (options.outDir ? path.join(options.outDir, `${options.prefix || 'slide'}_a.png`) : null);
+    if (qOut) {
+      fs.mkdirSync(path.dirname(qOut), { recursive: true });
+      fs.writeFileSync(qOut, qRes.png);
     }
-    if (options.answerOutPath) {
-      fs.mkdirSync(path.dirname(options.answerOutPath), { recursive: true });
-      fs.writeFileSync(options.answerOutPath, aRes.png);
+    if (aOut) {
+      fs.mkdirSync(path.dirname(aOut), { recursive: true });
+      fs.writeFileSync(aOut, aRes.png);
     }
 
     return {
@@ -662,6 +612,7 @@ async function renderQuizSlides(quizItem, options = {}) {
       item,
       warnings,
       profile,
+      qNoText: qRes.qNoText,
     };
   } finally {
     if (!options.page) {
@@ -678,6 +629,18 @@ async function renderQuizSlides(quizItem, options = {}) {
   }
 }
 
+async function renderSlideFromFileOnPage(page, htmlPath, profile) {
+  await page.goto(pathToFileURL(htmlPath).href, { waitUntil: 'domcontentloaded' });
+  const fitResult = await fitAndWaitPage(page);
+  const png = await captureSlidePng(page, null, profile);
+
+  return {
+    png,
+    warnings: Array.isArray(fitResult?.warnings) ? fitResult.warnings : [],
+    qNoText: fitResult?.qNoText ?? null,
+  };
+}
+
 async function renderQuizBatch(quizItems, options = {}) {
   if (!Array.isArray(quizItems)) {
     throw new TypeError('renderQuizBatch: quizItems must be an array');
@@ -690,21 +653,17 @@ async function renderQuizBatch(quizItems, options = {}) {
   const ownedBrowser = options.browser ? null : await launchQuizBrowser(options);
   const browser = options.browser || ownedBrowser;
   let context = null;
-  let page = null;
-  let cdpSession = null;
+  let tmpDir = null;
 
   try {
+    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'quiz-renderer-batch-'));
     context = await browser.newContext({
       viewport: { width: baseProfile.width, height: baseProfile.height },
       deviceScaleFactor: 1,
     });
-    page = await context.newPage();
-    if (typeof context.newCDPSession === 'function') {
-      cdpSession = await context.newCDPSession(page).catch(() => null);
-    }
 
-    const results = new Array(quizItems.length);
-    let shellInitialized = false;
+    const itemsMeta = new Array(quizItems.length);
+    const slideJobs = [];
 
     for (let i = 0; i < quizItems.length; i++) {
       const rawItem = quizItems[i];
@@ -713,17 +672,60 @@ async function renderQuizBatch(quizItems, options = {}) {
         ...(options.context || {}),
       });
       const profile = resolveProfile(options.profile, options);
-      const rendered = await renderPairOnSharedShell(
-        page,
-        item,
-        profile,
-        options,
-        shellInitialized,
-        cdpSession
-      );
-      shellInitialized = true;
+      const qHtml = buildSlideHtml('question', item, profile, { ...options, useFileUrls: true });
+      const aHtml = buildSlideHtml('answer', item, profile, { ...options, useFileUrls: true });
+      const qHtmlPath = path.join(tmpDir, `slide-${i}-q.html`);
+      const aHtmlPath = path.join(tmpDir, `slide-${i}-a.html`);
+      fs.writeFileSync(qHtmlPath, qHtml, 'utf8');
+      fs.writeFileSync(aHtmlPath, aHtml, 'utf8');
 
-      for (const w of rendered.warnings) {
+      itemsMeta[i] = { rawItem, item, profile };
+      slideJobs.push({ itemIndex: i, kind: 'question', htmlPath: qHtmlPath, profile });
+      slideJobs.push({ itemIndex: i, kind: 'answer', htmlPath: aHtmlPath, profile });
+    }
+
+    const slideOutputs = Array.from({ length: quizItems.length }, () => ({
+      question: null,
+      answer: null,
+    }));
+
+    let nextJob = 0;
+    const requestedConcurrency = Number(options.concurrency);
+    const concurrency = Number.isFinite(requestedConcurrency) && requestedConcurrency >= 1
+      ? Math.min(Math.floor(requestedConcurrency), slideJobs.length)
+      : Math.min(4, slideJobs.length);
+
+    await Promise.all(
+      Array.from({ length: concurrency }, async () => {
+        while (nextJob < slideJobs.length) {
+          const job = slideJobs[nextJob++];
+          const page = await context.newPage();
+          try {
+            if (
+              job.profile.width !== baseProfile.width ||
+              job.profile.height !== baseProfile.height
+            ) {
+              await page.setViewportSize({
+                width: job.profile.width,
+                height: job.profile.height,
+              });
+            }
+            const res = await renderSlideFromFileOnPage(page, job.htmlPath, job.profile);
+            slideOutputs[job.itemIndex][job.kind] = res;
+          } finally {
+            await page.close().catch(() => {});
+          }
+        }
+      })
+    );
+
+    const results = new Array(quizItems.length);
+    for (let i = 0; i < quizItems.length; i++) {
+      const { rawItem, item, profile } = itemsMeta[i];
+      const qRes = slideOutputs[i].question;
+      const aRes = slideOutputs[i].answer;
+      const warnings = [...qRes.warnings, ...aRes.warnings];
+      for (const w of warnings) {
         console.warn(`[quiz-renderer] ${w}`);
       }
 
@@ -737,36 +739,37 @@ async function renderQuizBatch(quizItems, options = {}) {
           : undefined;
       if (qOut) {
         fs.mkdirSync(path.dirname(qOut), { recursive: true });
-        fs.writeFileSync(qOut, rendered.questionPng);
+        fs.writeFileSync(qOut, qRes.png);
       }
       if (aOut) {
         fs.mkdirSync(path.dirname(aOut), { recursive: true });
-        fs.writeFileSync(aOut, rendered.answerPng);
+        fs.writeFileSync(aOut, aRes.png);
       }
 
       results[i] = {
-        questionPng: rendered.questionPng,
-        answerPng: rendered.answerPng,
+        questionPng: qRes.png,
+        answerPng: aRes.png,
         item,
-        warnings: rendered.warnings,
+        warnings,
         profile,
       };
     }
 
     return results;
   } finally {
-    if (cdpSession) await cdpSession.detach().catch(() => {});
-    if (page) await page.close().catch(() => {});
     if (context) await context.close().catch(() => {});
     if (ownedBrowser) await ownedBrowser.close().catch(() => {});
+    if (tmpDir) fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 }
 
 module.exports = {
   PROFILES,
   resolveProfile,
+  resolveTheme,
   normalizeQuizItem,
   launchQuizBrowser,
+  launch: launchQuizBrowser,
   renderQuizSlides,
   renderQuizBatch,
   buildSlideHtml,

@@ -40,7 +40,7 @@ class AIQuizImageGenerator {
     const rawAiImagePath = path.join(this.tempDir, `ai_raw_${item.id}_${timestamp}.png`);
     const finalImagePath = path.join(this.outputDir, `AI_QUIZ_PHOTO_${item.id}_${timestamp}.png`);
 
-    if (process.env.QUIZ_TEMPLATE !== 'legacy') {
+    if (process.env.QUIZ_TEMPLATE !== 'legacy' && process.env.QUIZ_THEME !== 'legacy') {
       let backgroundDataUri;
       if (process.env.QUIZ_USE_AI_BACKGROUND === 'true' || item.useAiBackground === true) {
         const rawAiImagePath = path.join(this.tempDir, `ai_raw_${item.id}_${timestamp}.png`);

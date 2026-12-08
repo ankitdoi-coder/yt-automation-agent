@@ -73,6 +73,9 @@ jobs:
       - name: Install Node Dependencies
         run: npm ci
 
+      - name: Install Playwright Chromium for Quiz Renderer
+        run: npx playwright install chromium --with-deps || npx playwright install chromium
+
       - name: Setup Environment & Check Auto-Publish Readiness
         id: env_setup
         env:
@@ -157,6 +160,7 @@ jobs:
         if: steps.env_setup.outputs.should_run == 'true'
         env:
           CI: true
+          QUIZ_THEME: 'bright-mcq'
           FB_DELIVERY_MODE: ${{ github.event.inputs.delivery_mode || 'auto' }}
         run: |
           COUNT="${{ github.event.inputs.count || '1' }}"

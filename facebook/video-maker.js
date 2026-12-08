@@ -18,6 +18,7 @@ const sharp = require('sharp');
 const ffmpeg = require('../utils/ffmpeg');
 const { ensureAudioAssets } = require('./audio-effects');
 const quizRenderer = require('../quiz-renderer');
+const premiumRenderer = require('../quiz-renderer/premium');
 
 class FacebookVideoMaker {
   constructor() {
@@ -425,10 +426,11 @@ class FacebookVideoMaker {
       // Derive part number from item index (1-based) or item.partNum
       const partNum = opts.partNum || item.partNum || (typeof opts.index === 'number' ? opts.index + 1 : 1);
 
-      console.log(`[VideoMaker] Rendering educational frames matching Exam IQ layout (part ${partNum})...`);
+      console.log(`[VideoMaker] Rendering educational frames (template: ${process.env.QUIZ_TEMPLATE || 'v2'})...`);
       // Seg1: Question slide — pink box examiqbharat + red FOLLOW button (hand overlaid via animation)
       await sharp(Buffer.from(this._buildHandSVG())).png().toFile(handPng);
-      if (process.env.QUIZ_TEMPLATE === 'legacy') {
+      const template = process.env.QUIZ_TEMPLATE || 'v2';
+      if (template === 'legacy') {
         const svg1 = this._buildSVG({ item: itemWithImage, partNum, showFollowBtn: true, showHandInSvg: false });
         const svg2 = this._buildSVG({ item: itemWithImage, timerText, partNum, showFollowBtn: true, showHandInSvg: false });
         const svg3 = this._buildSVG({ item: itemWithImage, isAnswer: !isCommentChallenge, isCommentChallenge, partNum, showFollowBtn: false, showHandInSvg: false });
@@ -436,6 +438,28 @@ class FacebookVideoMaker {
           sharp(Buffer.from(svg1)).png().toFile(f1Png),
           sharp(Buffer.from(svg2)).png().toFile(f2Png),
           sharp(Buffer.from(svg3)).png().toFile(f3Png),
+        ]);
+      } else if (template === 'premium') {
+        // Use premium renderer for purple/pink/cyan design
+        const questions = Array.isArray(item.questions) ? item.questions : [{
+          subject: item.topic || item.title || 'सामान्य ज्ञान',
+          subjectPart: 'भाग ' + partNum,
+          qNo: partNum,
+          total: 1,
+          question: item.question,
+          options: Array.isArray(item.options) ? item.options.map(o => (o.text || o).toString()) : ['A', 'B', 'C', 'D'],
+          answerIndex: Array.isArray(item.options) ? item.options.findIndex(o => (o.letter || '').toUpperCase() === (item.correctOption || 'A').toUpperCase()) : 0,
+          explanation: item.explanation || item.answerExplanation || '',
+        }];
+        const rendered = await premiumRenderer.renderBatch({
+          items: questions,
+          profile: { width: 1080, height: 1920, deviceScaleFactor: 1 },
+          concurrency: 1,
+        });
+        await Promise.all([
+          fs.promises.writeFile(f1Png, rendered[0].questionPng),
+          fs.promises.writeFile(f2Png, rendered[0].questionPng),
+          fs.promises.writeFile(f3Png, rendered[0].answerPng),
         ]);
       } else {
         const slides = await this._renderQuizSlides({ ...itemWithImage, part: itemWithImage.part || partNum }, { profile: 'reel-9x16', partNum });
@@ -621,15 +645,37 @@ class FacebookVideoMaker {
         await this._getAudio(qNarration, qAudio);
         await this._getAudio(aNarration, ansAudio);
 
-        if (process.env.QUIZ_TEMPLATE === 'legacy') {
+        const template = process.env.QUIZ_THEME === 'legacy' ? 'legacy' : (process.env.QUIZ_TEMPLATE || 'v2');
+        if (template === 'legacy') {
           const svgQ = this._buildSVG({ item, partNum, showFollowBtn: true, showHandInSvg: false });
           const svgA = this._buildSVG({ item, isAnswer: !isLast, isCommentChallenge: isLast, partNum, showFollowBtn: true, showHandInSvg: false });
           await Promise.all([
             sharp(Buffer.from(svgQ)).png().toFile(f1Png),
             sharp(Buffer.from(svgA)).png().toFile(f2Png),
           ]);
+        } else if (template === 'premium') {
+          // Use premium renderer for purple/pink/cyan design
+          const questions = Array.isArray(item.questions) ? item.questions : [{
+            subject: item.topic || item.title || 'सामान्य ज्ञान',
+            subjectPart: 'भाग ' + partNum,
+            qNo: i + 1,
+            total: items.length,
+            question: item.question,
+            options: Array.isArray(item.options) ? item.options.map(o => (o.text || o).toString()) : ['A', 'B', 'C', 'D'],
+            answerIndex: Array.isArray(item.options) ? item.options.findIndex(o => (o.letter || '').toUpperCase() === (item.correctOption || 'A').toUpperCase()) : 0,
+            explanation: item.explanation || item.answerExplanation || '',
+          }];
+          const rendered = await premiumRenderer.renderBatch({
+            items: questions,
+            profile: { width: 1080, height: 1920, deviceScaleFactor: 1 },
+            concurrency: 1,
+          });
+          await Promise.all([
+            fs.promises.writeFile(f1Png, rendered[0].questionPng),
+            fs.promises.writeFile(f2Png, rendered[0].answerPng),
+          ]);
         } else {
-          const slides = await this._renderQuizSlides({ ...item, part: item.part || partNum }, { profile: 'reel-9x16', partNum });
+          const slides = await this._renderQuizSlides({ ...item, qNo: item.qNo || item.questionNumber || item.number || (i + 1), part: item.part || partNum }, { profile: 'reel-9x16', partNum });
           await Promise.all([
             fs.promises.writeFile(f1Png, slides.questionPng),
             fs.promises.writeFile(f2Png, slides.answerPng),

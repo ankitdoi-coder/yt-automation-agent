@@ -67,6 +67,9 @@ jobs:
       - name: Install Node Dependencies
         run: npm ci
 
+      - name: Install Playwright Chromium for Quiz Renderer
+        run: npx playwright install chromium --with-deps || npx playwright install chromium
+
       - name: Restore Credentials & Secrets
         env:
           ENV_SECRET: ${{ secrets.ENV_FILE }}
@@ -98,6 +101,7 @@ jobs:
 
       - name: Run Video Generation & Publishing Pipeline
         env:
+          QUIZ_THEME: 'bright-mcq'
           TARGET_SLOT: ${{ github.event.inputs.target_slot || 'all' }}
           VIDEO_TOPIC: ${{ github.event.inputs.topic }}
           DEFAULT_PRIVACY_STATUS: ${{ github.event.inputs.privacy_status || 'public' }}

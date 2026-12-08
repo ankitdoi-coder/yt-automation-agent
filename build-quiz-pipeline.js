@@ -83,7 +83,7 @@ async function main() {
 
   const tickSoundPath = await ensureTickSound(assetsAudioDir);
 
-  const useLegacy = process.env.QUIZ_TEMPLATE === 'legacy';
+  const useLegacy = process.env.QUIZ_TEMPLATE === 'legacy' || process.env.QUIZ_THEME === 'legacy';
   let renderedSlides = null;
   let browser;
   let context;

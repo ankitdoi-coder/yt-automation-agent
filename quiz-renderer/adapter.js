@@ -319,11 +319,27 @@ function normalizeQuizItem(rawItem, context = {}) {
       ? ctx.commentChallengeText.trim()
       : null);
 
+  const rawPartLabel = item.partLabel !== undefined ? item.partLabel : ctx.partLabel;
+  const partLabel = rawPartLabel !== undefined && rawPartLabel !== null
+    ? String(rawPartLabel).trim()
+    : (part !== null && part !== undefined ? `भाग ${part}` : '');
+
+  const rawSeriesLabel = item.seriesLabel !== undefined ? item.seriesLabel : ctx.seriesLabel;
+  const seriesLabel = rawSeriesLabel !== undefined && rawSeriesLabel !== null
+    ? String(rawSeriesLabel).trim()
+    : '';
+
+  const rawTotalQ = item.totalQ ?? item.total ?? ctx.totalQ ?? ctx.total;
+  const totalQ = Number.isFinite(Number(rawTotalQ)) && Number(rawTotalQ) > 0 ? Number(rawTotalQ) : undefined;
+
   const result = {
     subject,
     subjectSub,
     part,
+    partLabel,
+    seriesLabel,
     qNo,
+    totalQ,
     question,
     options,
     answerIndex,

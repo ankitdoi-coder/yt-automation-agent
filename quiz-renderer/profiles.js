@@ -17,7 +17,7 @@ const PROFILES = Object.freeze({
     aspectRatio: '9:16',
     scale: 1,
     offsetY: 0,
-    showCtaButtons: false,
+    showCtaButtons: true,
   }),
   'feed-1x1': Object.freeze({
     name: 'feed-1x1',
@@ -39,6 +39,16 @@ const PROFILES = Object.freeze({
   }),
 });
 
+const THEME_OVERRIDES = Object.freeze({
+  'bright-mcq': Object.freeze({
+    'reel-9x16':   Object.freeze({ scale: 1,    offsetY: 0   }),
+    'shorts-9x16': Object.freeze({ scale: 1,    offsetY: 0   }),
+    'feed-4x5':    Object.freeze({ scale: 0.95, offsetY: -50 }),
+    'feed-1x1':    Object.freeze({ scale: 0.72, offsetY: -30 }),
+  }),
+  globe: Object.freeze({}),
+});
+
 function resolveProfile(profileName = 'shorts-9x16', options = {}) {
   const key = (profileName === undefined || profileName === null || profileName === '')
     ? 'shorts-9x16'
@@ -52,15 +62,22 @@ function resolveProfile(profileName = 'shorts-9x16', options = {}) {
   }
 
   const opts = options && typeof options === 'object' ? options : {};
+  const themeName = String(opts.theme || process.env.QUIZ_THEME || 'bright-mcq').trim().toLowerCase();
+  const themeProfile = (THEME_OVERRIDES[themeName] && THEME_OVERRIDES[themeName][key]) || {};
+
   const showCtaButtons = typeof opts.showCtaButtons === 'boolean'
     ? opts.showCtaButtons
     : base.showCtaButtons;
 
   const parsedScale = opts.scale !== undefined ? Number(opts.scale) : NaN;
-  const scale = Number.isFinite(parsedScale) && parsedScale > 0 ? parsedScale : base.scale;
+  const scale = Number.isFinite(parsedScale) && parsedScale > 0
+    ? parsedScale
+    : (themeProfile.scale !== undefined ? themeProfile.scale : base.scale);
 
   const parsedOffsetY = opts.offsetY !== undefined ? Number(opts.offsetY) : NaN;
-  const offsetY = Number.isFinite(parsedOffsetY) ? parsedOffsetY : base.offsetY;
+  const offsetY = Number.isFinite(parsedOffsetY)
+    ? parsedOffsetY
+    : (themeProfile.offsetY !== undefined ? themeProfile.offsetY : base.offsetY);
 
   return {
     ...base,
@@ -72,5 +89,6 @@ function resolveProfile(profileName = 'shorts-9x16', options = {}) {
 
 module.exports = {
   PROFILES,
+  THEME_OVERRIDES,
   resolveProfile,
 };

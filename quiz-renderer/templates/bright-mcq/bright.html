@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8">
+<link rel="stylesheet" href="bright.css">
+<style>{{OPT_POSITIONS}}</style></head>
+<body data-slide="{{SLIDE}}">
+<div id="stage" style="width:{{W}}px;height:{{H}}px;--progress:{{PROGRESS}}">
+ <div id="canvas" style="transform: translate({{TX}}px,{{TY}}px) scale({{SCALE}})">
+  <div id="ring2" class="abs ring"></div>
+  <div id="ring1" class="abs ring"></div>
+  <div id="title" class="abs px"><span data-fit data-single-line data-min="38" data-max="68">{{SUBJECT}}</span></div>
+  {{SUBPILL}}
+  <div id="card" class="abs"><div id="qtext" data-fit data-min="38" data-max="58">{{QUESTION}}</div></div>
+  <div id="qbadge" class="abs px" style="font-size:{{BADGE_FS}}px" data-qno>{{QNO}}</div>
+  {{OPTIONS}}
+  <div id="brand" class="abs">{{LOGO}}<div class="name">{{CHANNEL}}</div></div>
+  {{SUBSCRIBED}}
+  {{BAR}}
+  {{EXPL}}
+ </div>
+</div></body></html>
