@@ -303,7 +303,12 @@
     "geo_passport_03",
     "hist_panipat_09",
     "hist_azadhind_06",
-    "geo_nato_09"
+    "geo_nato_09",
+    "pol_article32_04",
+    "stat_waterfall_10",
+    "geo_nato_09",
+    "hist_ironman_17",
+    "geo_space_11"
   ],
   "uploads": [
     {
@@ -2322,6 +2327,28 @@
       "hookFormula": "The Clock",
       "uploadedAt": "2026-12-08T03:44:17.332Z",
       "answer": "D) लोकमान्य बाल गंगाधर तिलक"
+    },
+    {
+      "id": "pol_article32_04",
+      "questionIds": [
+        "pol_article32_04",
+        "stat_waterfall_10",
+        "geo_nato_09",
+        "hist_ironman_17",
+        "geo_space_11"
+      ],
+      "category": "polity",
+      "topic": "संवैधानिक उपचार (Article 32)",
+      "title": "डॉ. अंबेडकर ने किस अनुच्छेद को 'संविधान की आत्मा' कहा था?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b1818604dc14abd8a562ac7",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "instagram",
+      "hookScore": 45,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-08T14:47:57.996Z",
+      "answer": "A) अनुच्छेद 32 (संवैधानिक उपचारों का अधिकार)"
     }
   ]
 }
