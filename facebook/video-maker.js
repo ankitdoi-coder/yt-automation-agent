@@ -18,7 +18,8 @@ const sharp = require('sharp');
 const ffmpeg = require('../utils/ffmpeg');
 const { ensureAudioAssets } = require('./audio-effects');
 const quizRenderer = require('../quiz-renderer');
-const premiumRenderer = require('../quiz-renderer/premium');
+let premiumRenderer = null;
+try { premiumRenderer = require('../quiz-renderer/premium'); } catch (_) {}
 
 class FacebookVideoMaker {
   constructor() {
