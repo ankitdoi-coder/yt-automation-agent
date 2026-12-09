@@ -313,7 +313,17 @@
     "geo_nuke_01",
     "geo_gdp_10",
     "stat_island_17",
-    "stat_railway_13"
+    "stat_railway_13",
+    "hist_chauri_15",
+    "hist_bengal_14",
+    "hist_quitindia_05",
+    "geo_nuke_01",
+    "stat_lake_05",
+    "hist_maurya_07",
+    "math_triangle_angle_11",
+    "stat_cleanest_city_28",
+    "pol_first_speaker_19",
+    "pol_preamble_09"
   ],
   "uploads": [
     {
@@ -2376,6 +2386,50 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-09T00:55:32.361Z",
       "answer": "B) अमेरिका (लगभग 8,133 टन सोना)"
+    },
+    {
+      "id": "hist_chauri_15",
+      "questionIds": [
+        "hist_chauri_15",
+        "hist_bengal_14",
+        "hist_quitindia_05",
+        "geo_nuke_01",
+        "stat_lake_05"
+      ],
+      "category": "history",
+      "topic": "असहयोग आंदोलन (Non-Cooperation 1922)",
+      "title": "चौरी-चौरा कांड (1922) के बाद गांधीजी ने कौन सा आंदोलन वापस लिया?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b192b3bbec6c2ed6a52492c",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 45,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-09T10:20:56.583Z",
+      "answer": "B) असहयोग आंदोलन (फरवरी 1922)"
+    },
+    {
+      "id": "hist_maurya_07",
+      "questionIds": [
+        "hist_maurya_07",
+        "math_triangle_angle_11",
+        "stat_cleanest_city_28",
+        "pol_first_speaker_19",
+        "pol_preamble_09"
+      ],
+      "category": "history",
+      "topic": "मौर्य साम्राज्य (Mauryan Empire)",
+      "title": "मौर्य साम्राज्य की स्थापना किसने की थी?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b192be56a8f72863b79235d",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 45,
+      "hookFormula": "The Clock",
+      "uploadedAt": "2026-12-09T10:23:49.038Z",
+      "answer": "B) चंद्रगुप्त मौर्य (322 ई.पू.)"
     }
   ]
 }
