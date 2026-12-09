@@ -43,7 +43,7 @@ on:
 jobs:
   generate-and-publish:
     name: Generate & Publish Daily Videos (2 Long + 2 Shorts)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 180
 
     steps:
