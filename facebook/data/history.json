@@ -333,7 +333,12 @@
     "math_triangle_angle_11",
     "geo_passport_03",
     "pol_money_bill_13",
-    "pol_joint_sitting_20"
+    "pol_joint_sitting_20",
+    "geo_nato_09",
+    "stat_waterfall_10",
+    "stat_temple_16",
+    "stat_island_17",
+    "stat_standard_time_22"
   ],
   "uploads": [
     {
@@ -2484,6 +2489,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-10T05:12:04.639Z",
       "answer": "C) इंदौर (मध्य प्रदेश)"
+    },
+    {
+      "id": "geo_nato_09",
+      "questionIds": [
+        "geo_nato_09",
+        "stat_waterfall_10",
+        "stat_temple_16",
+        "stat_island_17",
+        "stat_standard_time_22"
+      ],
+      "category": "geopolitics",
+      "topic": "सैन्य गठबंधन (Military Alliance)",
+      "title": "नाटो (NATO) सैन्य गठबंधन में वर्तमान में कुल कितने सदस्य देश हैं?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b1af2c8efccaf53cd38d42a",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "instagram",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-10T18:44:25.665Z",
+      "answer": "A) 32 देश (नवीनतम सदस्य: स्वीडन 2024)"
     }
   ]
 }
