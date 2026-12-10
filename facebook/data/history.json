@@ -328,7 +328,12 @@
     "stat_volcano_09",
     "sci_liver_09",
     "stat_railway_13",
-    "hist_shivaji_10"
+    "hist_shivaji_10",
+    "stat_cleanest_city_28",
+    "math_triangle_angle_11",
+    "geo_passport_03",
+    "pol_money_bill_13",
+    "pol_joint_sitting_20"
   ],
   "uploads": [
     {
@@ -2457,6 +2462,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-09T17:11:12.145Z",
       "answer": "D) भारत (चंद्रयान-3 मिशन 23 अगस्त 2023)"
+    },
+    {
+      "id": "stat_cleanest_city_28",
+      "questionIds": [
+        "stat_cleanest_city_28",
+        "math_triangle_angle_11",
+        "geo_passport_03",
+        "pol_money_bill_13",
+        "pol_joint_sitting_20"
+      ],
+      "category": "static_gk",
+      "topic": "स्वच्छ भारत (Cleanest City Survey)",
+      "title": "भारत का सबसे स्वच्छ शहर कौन सा है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b1a346d5bd1bb43b67be8c1",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 44,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-10T05:12:04.639Z",
+      "answer": "C) इंदौर (मध्य प्रदेश)"
     }
   ]
 }
