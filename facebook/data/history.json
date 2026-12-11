@@ -338,7 +338,12 @@
     "stat_waterfall_10",
     "stat_temple_16",
     "stat_island_17",
-    "stat_standard_time_22"
+    "stat_standard_time_22",
+    "pol_time_02",
+    "stat_railway_13",
+    "sci_vitaminc_08",
+    "pol_languages_17",
+    "geo_nuke_01"
   ],
   "uploads": [
     {
@@ -2511,6 +2516,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-10T18:44:25.665Z",
       "answer": "A) 32 देश (नवीनतम सदस्य: स्वीडन 2024)"
+    },
+    {
+      "id": "pol_time_02",
+      "questionIds": [
+        "pol_time_02",
+        "stat_railway_13",
+        "sci_vitaminc_08",
+        "pol_languages_17",
+        "geo_nuke_01"
+      ],
+      "category": "polity",
+      "topic": "संविधान निर्माण (Constitution Making)",
+      "title": "भारतीय संविधान को बनने में कुल कितना समय लगा था?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b1ba2b369742a646de98a7a",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-11T07:15:14.988Z",
+      "answer": "D) 2 वर्ष, 11 महीने और 18 दिन"
     }
   ]
 }
