@@ -787,6 +787,13 @@ Return only the valid JSON, no markdown outside, no commentary.`;
       ? formatShortQuizScript(questions, language, { hook: shortHookText })
       : formatStrictQuizScript(questions, language, { introText, subject: subjectHindi });
 
+    const { generateVoiceScriptWithGemini } = require('../utils/quiz-single-pass');
+    const voiceScript = await generateVoiceScriptWithGemini(questions, this.aiTextService, {
+      model: this.aiTextService.model,
+      commentChallengeLast: isShort,
+      introText,
+    });
+
     const script = {
       title: String(finalTitle).slice(0, 100),
       isShort,
@@ -810,7 +817,8 @@ Return only the valid JSON, no markdown outside, no commentary.`;
         headerLabel: `Top ${actualCount} ${subject} Question and answer`,
         thumbnailLabel: `${subjectHindi} GK TOP ${actualCount}`,
         questions,
-        textScript: fullScript
+        textScript: fullScript,
+        voiceScript
       },
       fullScript,
       conclusion: {

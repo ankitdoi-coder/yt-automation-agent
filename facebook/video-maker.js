@@ -595,7 +595,8 @@ class FacebookVideoMaker {
 
   /**
    * Generates a rapid-fire multi-question Reel (10-15 questions in 60-80s)
-   * Matches the Smart Study Plus 2 rapid-fire pause-and-loop virality format
+   * Uses single-pass Gemini LLM voice script + single-pass Gemini TTS + silence-aligned video assembly
+   * so there is zero per-question audio merging noise.
    */
   async createMultiQuestionReel(items = [], options = {}) {
     if (!Array.isArray(items) || items.length === 0) {
@@ -606,12 +607,21 @@ class FacebookVideoMaker {
       return this.createReel(items[0], options);
     }
 
+    const {
+      buildFallbackVoiceScript,
+      generateVoiceScriptWithGemini,
+      extractAudioEnvelope,
+      bestAlignQuizSegments,
+      computeAutoSpeed,
+      segmentsToSlideDurations,
+    } = require('../utils/quiz-single-pass');
+
     const timestamp = Date.now();
     const prefix = path.join(this.tempDir, `fb_multi_${timestamp}`);
     const finalMp4 = path.join(this.outputDir, `FB_MULTI_REEL_${timestamp}.mp4`);
-    const concatList = `${prefix}_concat.txt`;
-    const tempFiles = [concatList];
-    const segmentFiles = [];
+    const concatList = `${prefix}_slides.txt`;
+    const masterAudioRaw = `${prefix}_master_raw.mp3`;
+    const tempFiles = [concatList, masterAudioRaw];
 
     const handSvg = this._buildHandSVG();
     const handPng = `${prefix}_hand.png`;
@@ -619,34 +629,20 @@ class FacebookVideoMaker {
     tempFiles.push(handPng);
 
     try {
-      console.log(`[VideoMaker] Building rapid-fire multi-question Reel with ${items.length} questions...`);
+      console.log(`[VideoMaker] Building single-pass multi-question Reel with ${items.length} questions...`);
 
+      // 1. Render all question + answer PNG slides
+      const slidePngs = [];
+      const template = process.env.QUIZ_THEME === 'legacy' ? 'legacy' : (process.env.QUIZ_TEMPLATE || 'v2');
       for (let i = 0; i < items.length; i++) {
         const item = items[i];
         const isLast = (i === items.length - 1);
         const partNum = options.partNum || item.partNum || 1;
         const qPrefix = `${prefix}_q${i + 1}`;
-
-        const qAudio = `${qPrefix}_q.mp3`;
-        const ansAudio = `${qPrefix}_ans.mp3`;
         const f1Png = `${qPrefix}_f1.png`;
         const f2Png = `${qPrefix}_f2.png`;
-        const segQ = `${qPrefix}_seg_q.mp4`;
-        const segA = `${qPrefix}_seg_a.mp4`;
+        tempFiles.push(f1Png, f2Png);
 
-        tempFiles.push(qAudio, ansAudio, f1Png, f2Png, segQ, segA);
-
-        const qNarration = item.voiceQuestion || item.question;
-        const { numberToHindiWords } = require('../utils/quiz-narration');
-        const qNumWord = numberToHindiWords(i + 1) || String(i + 1);
-        const aNarration = isLast
-          ? (item.voiceCommentChallenge || `सवाल नंबर ${qNumWord} का सही जवाब आप कमेंट बॉक्स में बताइए! देखते हैं कितने लोग सही उत्तर देते हैं! और रोज़ाना ऐसे ही नए GK टेस्ट के लिए Exam IQ Bharat को Follow करें!`)
-          : (item.voiceAnswer || `सही जवाब है ${item.answerText}`);
-
-        await this._getAudio(qNarration, qAudio);
-        await this._getAudio(aNarration, ansAudio);
-
-        const template = process.env.QUIZ_THEME === 'legacy' ? 'legacy' : (process.env.QUIZ_TEMPLATE || 'v2');
         if (template === 'legacy') {
           const svgQ = this._buildSVG({ item, partNum, showFollowBtn: true, showHandInSvg: false });
           const svgA = this._buildSVG({ item, isAnswer: !isLast, isCommentChallenge: isLast, partNum, showFollowBtn: true, showHandInSvg: false });
@@ -654,8 +650,7 @@ class FacebookVideoMaker {
             sharp(Buffer.from(svgQ)).png().toFile(f1Png),
             sharp(Buffer.from(svgA)).png().toFile(f2Png),
           ]);
-        } else if (template === 'premium') {
-          // Use premium renderer for purple/pink/cyan design
+        } else if (template === 'premium' && premiumRenderer) {
           const questions = Array.isArray(item.questions) ? item.questions : [{
             subject: item.topic || item.title || 'सामान्य ज्ञान',
             subjectPart: 'भाग ' + partNum,
@@ -682,105 +677,80 @@ class FacebookVideoMaker {
             fs.promises.writeFile(f2Png, slides.answerPng),
           ]);
         }
-
-        const dQ = Math.max(1.5, await ffmpeg.getMediaDuration(qAudio));
-        const dA = Math.max(1.2, await ffmpeg.getMediaDuration(ansAudio));
-
-        // Question Segment with animated tapping hand
-        const tapAnimY = `'1485-18*abs(sin(3.14159*t*1.5))'`;
-        const tapPulse = `drawbox=x=725:y=1445:w=275:h=78:color=white@0.32:t=fill:enable='lt(mod(t,0.67),0.12)'`;
-        const sQDipFilter = `${tapPulse},drawbox=x=0:y=0:w=iw:h=ih:color=black@0.22:t=fill:enable='between(t,${Math.max(0, dQ - 0.08).toFixed(3)},${dQ.toFixed(3)})'`;
-
-        if (this.audioAssets?.bgmPath && fs.existsSync(this.audioAssets.bgmPath)) {
-          await ffmpeg.runFFmpeg([
-            '-y', '-loop', '1', '-t', String(dQ), '-i', f1Png,
-            '-i', qAudio,
-            '-stream_loop', '-1', '-i', this.audioAssets.bgmPath,
-            '-loop', '1', '-t', String(dQ), '-i', handPng,
-            '-filter_complex', `[0:v][3:v]overlay=x=860:y=${tapAnimY}:enable='between(t,0,${dQ.toFixed(3)})',fps=30,format=yuv420p,${sQDipFilter}[vout];[2:a]volume=0.12[bgm];[1:a][bgm]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[aout]`,
-            '-map', '[vout]', '-map', '[aout]',
-            '-c:v', 'libx264', '-preset', 'fast', '-crf', '22', '-b:v', '2500k', '-maxrate', '3000k', '-bufsize', '6000k', '-r', '30',
-            '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-pix_fmt', 'yuv420p',
-            '-t', String(dQ), segQ
-          ]);
-        } else {
-          await ffmpeg.runFFmpeg([
-            '-y', '-loop', '1', '-t', String(dQ), '-i', f1Png,
-            '-i', qAudio,
-            '-loop', '1', '-t', String(dQ), '-i', handPng,
-            '-filter_complex', `[0:v][2:v]overlay=x=860:y=${tapAnimY}:enable='between(t,0,${dQ.toFixed(3)})',fps=30,format=yuv420p,${sQDipFilter}[vout]`,
-            '-map', '[vout]', '-map', '1:a',
-            '-c:v', 'libx264', '-preset', 'fast', '-crf', '22', '-b:v', '2500k', '-maxrate', '3000k', '-bufsize', '6000k', '-r', '30',
-            '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-pix_fmt', 'yuv420p',
-            '-shortest', segQ
-          ]);
-        }
-        segmentFiles.push(segQ);
-
-        // Answer / Comment Challenge Segment
-        if (isLast) {
-          // Comment Challenge & Follow CTA segment with animated tapping hand cursor
-          const hasBgm = this.audioAssets?.bgmPath && fs.existsSync(this.audioAssets.bgmPath);
-          const extraArgs = hasBgm ? ['-stream_loop', '-1', '-i', this.audioAssets.bgmPath] : [];
-          const filterStr = hasBgm
-            ? `[0:v][2:v]overlay=x=860:y=${tapAnimY}:enable='between(t,0,${dA.toFixed(3)})',fps=30,format=yuv420p,${tapPulse}[vout];[3:a]volume=0.12[bgm];[1:a][bgm]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[aout]`
-            : `[0:v][2:v]overlay=x=860:y=${tapAnimY}:enable='between(t,0,${dA.toFixed(3)})',fps=30,format=yuv420p,${tapPulse}[vout]`;
-
-          await ffmpeg.runFFmpeg([
-            '-y', '-loop', '1', '-t', String(dA), '-i', f2Png,
-            '-i', ansAudio,
-            '-loop', '1', '-t', String(dA), '-i', handPng,
-            ...extraArgs,
-            '-filter_complex', filterStr,
-            '-map', '[vout]', '-map', hasBgm ? '[aout]' : '1:a',
-            '-c:v', 'libx264', '-preset', 'fast', '-crf', '22', '-b:v', '2500k', '-maxrate', '3000k', '-bufsize', '6000k', '-r', '30',
-            '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-pix_fmt', 'yuv420p',
-            '-t', String(dA), segA
-          ]);
-        } else {
-          // Standard answer reveal with green checkmark and Ding chime
-          const sFlashFilter = `drawbox=x=0:y=0:w=iw:h=ih:color=white@0.18:t=fill:enable='between(t,0,0.16)'`;
-          if (this.audioAssets?.chimePath && fs.existsSync(this.audioAssets.chimePath)) {
-            const hasBgm = this.audioAssets.bgmPath && fs.existsSync(this.audioAssets.bgmPath);
-            const extraArgs = hasBgm ? ['-stream_loop', '-1', '-i', this.audioAssets.bgmPath] : [];
-            const filterStr = hasBgm
-              ? `[0:v]fps=30,format=yuv420p,${sFlashFilter}[vout];[2:a]volume=0.38[ding];[3:a]volume=0.10[bgm];[1:a][ding][bgm]amix=inputs=3:duration=first:dropout_transition=0:normalize=0[aout]`
-              : `[0:v]fps=30,format=yuv420p,${sFlashFilter}[vout];[2:a]volume=0.38[ding];[1:a][ding]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[aout]`;
-
-            await ffmpeg.runFFmpeg([
-              '-y', '-loop', '1', '-t', String(dA), '-i', f2Png,
-              '-i', ansAudio,
-              '-i', this.audioAssets.chimePath,
-              ...extraArgs,
-              '-filter_complex', filterStr,
-              '-map', '[vout]', '-map', '[aout]',
-              '-c:v', 'libx264', '-preset', 'fast', '-crf', '22', '-b:v', '2500k', '-maxrate', '3000k', '-bufsize', '6000k', '-r', '30',
-              '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-pix_fmt', 'yuv420p',
-              '-t', String(dA), segA
-            ]);
-          } else {
-            await ffmpeg.runFFmpeg([
-              '-y', '-loop', '1', '-t', String(dA), '-i', f2Png,
-              '-i', ansAudio,
-              '-filter_complex', `[0:v]fps=30,format=yuv420p,${sFlashFilter}[vout]`,
-              '-map', '[vout]', '-map', '1:a',
-              '-c:v', 'libx264', '-preset', 'fast', '-crf', '22', '-b:v', '2500k', '-maxrate', '3000k', '-bufsize', '6000k', '-r', '30',
-              '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-pix_fmt', 'yuv420p',
-              '-shortest', segA
-            ]);
-          }
-        }
-        segmentFiles.push(segA);
+        slidePngs.push(f1Png, f2Png);
       }
 
-      // Concat all segments into one rapid-fire video
-      const concatContent = segmentFiles.map(f => `file '${f.replace(/\\/g, '/')}'`).join('\n') + '\n';
-      fs.writeFileSync(concatList, concatContent, 'utf8');
+      // 2. Single-pass voice script via Gemini LLM (VOP) or deterministic fallback
+      const commentChallengeLast = options.commentChallenge !== false;
+      let voiceScript = String(options.voiceScript || '').trim();
+      if (!voiceScript) {
+        try {
+          const { AITextService } = require('../utils/ai-text-service');
+          const aiText = new AITextService();
+          voiceScript = await generateVoiceScriptWithGemini(items, aiText, { commentChallengeLast });
+        } catch (_) {
+          voiceScript = buildFallbackVoiceScript(items, { commentChallengeLast });
+        }
+      }
 
-      console.log(`[VideoMaker] Stitching ${segmentFiles.length} segments into rapid-fire Reel...`);
+      // 3. Single-pass TTS audio generation (prefer Gemini TTS)
+      const aiGen = this._getAIVideoGenerator();
+      if (aiGen && typeof aiGen.generateTTSAudio === 'function') {
+        await aiGen.generateTTSAudio(voiceScript, masterAudioRaw, { preferGemini: true });
+      } else {
+        await this._getAudio(voiceScript, masterAudioRaw);
+      }
+
+      // 4. Silence-based DP alignment + auto-speed calculation
+      const { envelope, duration } = await extractAudioEnvelope(masterAudioRaw, ffmpeg.runFFmpeg, 24000);
+      const alignRes = bestAlignQuizSegments(items, envelope, duration);
+      const speed = options.speed
+        ? Number(options.speed)
+        : computeAutoSpeed(duration, options.targetDuration !== undefined ? Number(options.targetDuration) : 58, { maxSpeed: 1.35 });
+      const slideDurations = segmentsToSlideDurations(alignRes.segs, speed);
+
+      // 5. Build FFmpeg concat file for all 2*N slides
+      const concatLines = [];
+      for (let i = 0; i < slidePngs.length; i++) {
+        const dur = Math.max(0.25, Number(slideDurations[i]) || 2.5);
+        concatLines.push(`file '${path.resolve(slidePngs[i]).replace(/\\/g, '/')}'`);
+        concatLines.push(`duration ${dur.toFixed(3)}`);
+      }
+      concatLines.push(`file '${path.resolve(slidePngs[slidePngs.length - 1]).replace(/\\/g, '/')}'`);
+      fs.writeFileSync(concatList, concatLines.join('\n') + '\n', 'utf8');
+
+      // 6. Single-pass FFmpeg mux: frame-locked slides + tapping hand + continuous single-pass audio (+ optional BGM)
+      const totalVideoDur = slideDurations.reduce((s, d) => s + d, 0);
+      const tapAnimY = `'1485-18*abs(sin(3.14159*t*1.5))'`;
+      const hasBgm = this.audioAssets?.bgmPath && fs.existsSync(this.audioAssets.bgmPath);
+      const voiceChain = speed !== 1.0 ? `[1:a]atempo=${speed}[v_aud]` : `[1:a]anull[v_aud]`;
+
+      const inputs = [
+        '-y',
+        '-f', 'concat', '-safe', '0', '-i', concatList,
+        '-i', masterAudioRaw,
+        '-loop', '1', '-t', totalVideoDur.toFixed(3), '-i', handPng,
+      ];
+      if (hasBgm) {
+        inputs.push('-stream_loop', '-1', '-i', this.audioAssets.bgmPath);
+      }
+
+      const audioFilter = hasBgm
+        ? `${voiceChain};[3:a]volume=0.12[bgm];[v_aud][bgm]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[aout]`
+        : `${voiceChain};[v_aud]anull[aout]`;
+
+      const filterComplex = `[0:v][2:v]overlay=x=860:y=${tapAnimY}:shortest=1,fps=30,format=yuv420p[vout];${audioFilter}`;
+
+      console.log(`[VideoMaker] Rendering single-pass multi-question Reel (${slidePngs.length} slides, ${totalVideoDur.toFixed(2)}s, speed=${speed}x, alignOk=${alignRes.ok})...`);
       await ffmpeg.runFFmpeg([
-        '-y', '-f', 'concat', '-safe', '0', '-i', concatList,
-        '-c', 'copy', '-movflags', '+faststart', finalMp4
+        ...inputs,
+        '-filter_complex', filterComplex,
+        '-map', '[vout]', '-map', '[aout]',
+        '-c:v', 'libx264', '-preset', 'fast', '-crf', '22', '-b:v', '2500k', '-maxrate', '3000k', '-bufsize', '6000k', '-r', '30',
+        '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-pix_fmt', 'yuv420p',
+        '-t', totalVideoDur.toFixed(3),
+        '-movflags', '+faststart',
+        finalMp4
       ]);
 
       console.log(`[VideoMaker] Rapid-Fire Exam GK Multi-Reel generated: ${path.basename(finalMp4)}`);

@@ -124,7 +124,7 @@ class AIVideoGenerator {
       : null);
   }
 
-  async generateTTSAudio(text, outputPath) {
+  async generateTTSAudio(text, outputPath, options = {}) {
     this.logger.info('Generating TTS audio...');
     this.lastNarrationResult = null;
     let lastError = null;
@@ -254,6 +254,12 @@ class AIVideoGenerator {
         attempts.unshift(preferredAttempt);
       }
       this.logger.info(`TTS sticky provider active: ${preferred}`);
+    } else if (options.preferGemini) {
+      const geminiIdx = attempts.findIndex(a => a.provider === 'gemini');
+      if (geminiIdx > 0) {
+        const [geminiAttempt] = attempts.splice(geminiIdx, 1);
+        attempts.unshift(geminiAttempt);
+      }
     }
 
     for (const attempt of attempts) {
@@ -2741,10 +2747,173 @@ class AIVideoGenerator {
     return slides;
   }
 
+  // Single-pass quiz audio generation: generates the entire quiz narration in one
+  // continuous TTS call (eliminating per-question concatenation clicks/noise),
+  // then aligns slide transitions to detected silence boundaries via DP.
+  async generateSinglePassQuizAudio(script, audioPath, options = {}) {
+    const {
+      buildFallbackVoiceScript,
+      generateVoiceScriptWithGemini,
+      extractAudioEnvelope,
+      bestAlignQuizSegments,
+      computeAutoSpeed,
+      segmentsToSlideDurations,
+    } = require('./quiz-single-pass');
+
+    const slides = this.buildQuizSlideData(script);
+    const audioDir = path.dirname(audioPath);
+    await fs.mkdir(audioDir, { recursive: true });
+
+    const tempDir = path.join(audioDir, `temp_quiz_single_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`);
+    await fs.mkdir(tempDir, { recursive: true });
+
+    try {
+      const hasIntro = slides.length > 0 && ['quizTitle', 'shortQuizHook', 'shortQuizCleanHook'].includes(slides[0].kind);
+      const introText = hasIntro ? String(slides[0].narrationText || '').trim() : '';
+      const isShort = Boolean(slides.some(s => String(s.kind || '').startsWith('shortQuiz')) || script.isShort);
+      const questionCount = Math.floor((slides.length - (hasIntro ? 1 : 0)) / 2);
+      const activeQuestions = (script.quiz?.questions || []).slice(0, questionCount);
+
+      if (!activeQuestions.length) {
+        throw new Error('No quiz questions available for single-pass audio generation');
+      }
+
+      const totalQuizQuestions = (script.quiz?.questions || []).length;
+      const canReuseScriptVoice = activeQuestions.length === totalQuizQuestions;
+      let voiceScript = String(
+        options.voiceScript || (canReuseScriptVoice ? (script.quiz?.voiceScript || script.voiceScript) : '') || ''
+      ).trim();
+      if (!voiceScript) {
+        let aiTextService = null;
+        try {
+          const { AITextService } = require('./ai-text-service');
+          aiTextService = new AITextService();
+        } catch (_) {}
+        if (aiTextService && aiTextService.isAvailable()) {
+          voiceScript = await generateVoiceScriptWithGemini(activeQuestions, aiTextService, {
+            commentChallengeLast: isShort,
+            introText,
+          });
+        } else {
+          voiceScript = buildFallbackVoiceScript(activeQuestions, {
+            commentChallengeLast: isShort,
+            introText,
+          });
+        }
+      }
+
+      this.logger.info(`Generating single-pass quiz TTS audio (${activeQuestions.length} questions, ${voiceScript.length} chars)...`);
+      const rawAudioPath = path.join(tempDir, 'single_pass_raw.mp3');
+      await this.generateTTSAudio(voiceScript, rawAudioPath, { preferGemini: true });
+
+      const usable = await this.isUsableAudioFile(rawAudioPath);
+      if (!usable || this.lastNarrationResult?.provider === 'simulation') {
+        throw new Error('Single-pass TTS did not produce usable real audio');
+      }
+
+      const { envelope, duration } = await extractAudioEnvelope(rawAudioPath, runFFmpeg, 24000);
+      if (!Number.isFinite(duration) || duration <= 0.5) {
+        throw new Error(`Invalid single-pass audio duration: ${duration}`);
+      }
+
+      const alignRes = bestAlignQuizSegments(activeQuestions, envelope, duration, { introText });
+      const targetDur = options.targetDuration !== undefined
+        ? Number(options.targetDuration)
+        : (isShort ? 58 : 0);
+      const speed = options.speed
+        ? Number(options.speed)
+        : computeAutoSpeed(duration, targetDur, { maxSpeed: isShort ? 1.35 : 2.5 });
+
+      const exactDurations = segmentsToSlideDurations(alignRes.segs, speed, {
+        introEnd: hasIntro ? (alignRes.introEnd || Math.min(2.0, duration * 0.1)) : 0,
+      });
+
+      // Encode master audio with optional tempo adjustment, subtle BGM, and Shorts loudnorm in ONE pass
+      const finalDuration = duration / speed;
+      const filterParts = [];
+      if (speed !== 1.0) {
+        filterParts.push(`atempo=${speed}`);
+      }
+
+      const bgmWavPath = path.join(tempDir, 'bgm.wav');
+      let hasBgm = false;
+      try {
+        await runFFmpeg([
+          '-y', '-f', 'lavfi',
+          '-i', `aevalsrc=0.05*sin(2*PI*(110+20*floor(mod(t*2\\,4)))*t)+0.025*sin(2*PI*(220+40*floor(mod(t*2\\,4)))*t):s=24000:d=${finalDuration.toFixed(2)}`,
+          '-ar', '24000', '-ac', '1', '-c:a', 'pcm_s16le', bgmWavPath
+        ]);
+        hasBgm = true;
+      } catch (_) {}
+
+      if (hasBgm) {
+        const voiceChain = filterParts.length ? `[0:a]${filterParts.join(',')}[v0]` : '[0:a]anull[v0]';
+        const postMix = isShort ? ',loudnorm=I=-14:TP=-1.5:LRA=7' : '';
+        await runFFmpeg([
+          '-y', '-i', rawAudioPath, '-i', bgmWavPath,
+          '-filter_complex', `${voiceChain};[1:a]volume=0.20[bgm];[v0][bgm]amix=inputs=2:duration=first:dropout_transition=0:normalize=0${postMix}[out]`,
+          '-map', '[out]',
+          '-ar', '24000', '-ac', '1',
+          '-c:a', 'libmp3lame', '-b:a', '192k',
+          audioPath,
+        ]);
+      } else {
+        if (isShort) filterParts.push('loudnorm=I=-14:TP=-1.5:LRA=7');
+        const afArgs = filterParts.length ? ['-af', filterParts.join(',')] : [];
+        await runFFmpeg([
+          '-y', '-i', rawAudioPath,
+          ...afArgs,
+          '-ar', '24000', '-ac', '1',
+          '-c:a', 'libmp3lame', '-b:a', '192k',
+          audioPath,
+        ]);
+      }
+
+      const totalDur = exactDurations.reduce((sum, d) => sum + d, 0);
+      const durationsPath = audioPath.replace(/\.mp3$/i, '_durations.json');
+      await fs.writeFile(durationsPath, JSON.stringify({
+        durations: exactDurations,
+        totalDuration: Number(totalDur.toFixed(3)),
+        count: exactDurations.length,
+        singlePass: true,
+        alignmentOk: alignRes.ok,
+        speed,
+        updatedAt: new Date().toISOString(),
+      }, null, 2), 'utf8');
+
+      this.lastQuizSlideDurations = exactDurations;
+      this.logger.info(`Single-pass quiz audio complete (${exactDurations.length} slides, ${totalDur.toFixed(2)}s, speed=${speed}x, alignOk=${alignRes.ok})`);
+
+      return {
+        audioPath,
+        slideDurations: exactDurations,
+        durationsPath,
+        singlePass: true,
+        alignmentOk: alignRes.ok,
+        speed,
+        voiceScript,
+      };
+    } finally {
+      await fs.rm(tempDir, { recursive: true, force: true }).catch(() => {});
+    }
+  }
+
+  async generateQuizAudio(script, audioPath, options = {}) {
+    const useSinglePass = options.singlePass !== false && process.env.QUIZ_SINGLE_PASS_AUDIO !== '0';
+    if (useSinglePass && script?.quiz?.questions?.length) {
+      try {
+        return await this.generateSinglePassQuizAudio(script, audioPath, options);
+      } catch (err) {
+        this.logger.warn(`Single-pass quiz audio failed (${err.message}); falling back to per-slide synthesis`);
+      }
+    }
+    return this.generatePerSlideQuizAudio(script, audioPath, options);
+  }
+
   // Generates per-slide narration audio segments and stitches them into a seamless
   // master audio track with exact per-slide duration tracking. Uses uncompressed PCM WAV
   // for segment concatenation to prevent MP3 encoder delay padding and cumulative drift.
-  async generateQuizAudio(script, audioPath, options = {}) {
+  async generatePerSlideQuizAudio(script, audioPath, options = {}) {
     this.logger.info('Generating slide-synchronized quiz narration audio...');
     const slides = this.buildQuizSlideData(script);
     const audioDir = path.dirname(audioPath);
