@@ -343,7 +343,12 @@
     "stat_railway_13",
     "sci_vitaminc_08",
     "pol_languages_17",
-    "geo_nuke_01"
+    "geo_nuke_01",
+    "sci_liver_09",
+    "geo_border_14",
+    "stat_lake_05",
+    "stat_railway_13",
+    "hist_bengal_14"
   ],
   "uploads": [
     {
@@ -2538,6 +2543,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-11T07:15:14.988Z",
       "answer": "D) 2 वर्ष, 11 महीने और 18 दिन"
+    },
+    {
+      "id": "sci_liver_09",
+      "questionIds": [
+        "sci_liver_09",
+        "geo_border_14",
+        "stat_lake_05",
+        "stat_railway_13",
+        "hist_bengal_14"
+      ],
+      "category": "general_science",
+      "topic": "मानव अंग (Largest Gland)",
+      "title": "मानव शरीर की सबसे बड़ी ग्रंथि कौन सी है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b1c5684a3157114690973fd",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-11T20:01:59.289Z",
+      "answer": "C) यकृत / लिवर (वजन ~1.5 किग्रा)"
     }
   ]
 }
