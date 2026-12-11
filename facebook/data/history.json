@@ -313,7 +313,32 @@
     "geo_nuke_01",
     "geo_gdp_10",
     "stat_island_17",
-    "stat_railway_13"
+    "stat_railway_13",
+    "hist_chauri_15",
+    "hist_bengal_14",
+    "hist_quitindia_05",
+    "geo_nuke_01",
+    "stat_lake_05",
+    "hist_maurya_07",
+    "math_triangle_angle_11",
+    "stat_cleanest_city_28",
+    "pol_first_speaker_19",
+    "pol_preamble_09",
+    "geo_space_11",
+    "stat_volcano_09",
+    "sci_liver_09",
+    "stat_railway_13",
+    "hist_shivaji_10",
+    "stat_cleanest_city_28",
+    "math_triangle_angle_11",
+    "geo_passport_03",
+    "pol_money_bill_13",
+    "pol_joint_sitting_20",
+    "geo_nato_09",
+    "stat_waterfall_10",
+    "stat_temple_16",
+    "stat_island_17",
+    "stat_standard_time_22"
   ],
   "uploads": [
     {
@@ -2376,6 +2401,116 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-09T00:55:32.361Z",
       "answer": "B) अमेरिका (लगभग 8,133 टन सोना)"
+    },
+    {
+      "id": "hist_chauri_15",
+      "questionIds": [
+        "hist_chauri_15",
+        "hist_bengal_14",
+        "hist_quitindia_05",
+        "geo_nuke_01",
+        "stat_lake_05"
+      ],
+      "category": "history",
+      "topic": "असहयोग आंदोलन (Non-Cooperation 1922)",
+      "title": "चौरी-चौरा कांड (1922) के बाद गांधीजी ने कौन सा आंदोलन वापस लिया?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b192b3bbec6c2ed6a52492c",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 45,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-09T10:20:56.583Z",
+      "answer": "B) असहयोग आंदोलन (फरवरी 1922)"
+    },
+    {
+      "id": "hist_maurya_07",
+      "questionIds": [
+        "hist_maurya_07",
+        "math_triangle_angle_11",
+        "stat_cleanest_city_28",
+        "pol_first_speaker_19",
+        "pol_preamble_09"
+      ],
+      "category": "history",
+      "topic": "मौर्य साम्राज्य (Mauryan Empire)",
+      "title": "मौर्य साम्राज्य की स्थापना किसने की थी?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b192be56a8f72863b79235d",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 45,
+      "hookFormula": "The Clock",
+      "uploadedAt": "2026-12-09T10:23:49.038Z",
+      "answer": "B) चंद्रगुप्त मौर्य (322 ई.पू.)"
+    },
+    {
+      "id": "geo_space_11",
+      "questionIds": [
+        "geo_space_11",
+        "stat_volcano_09",
+        "sci_liver_09",
+        "stat_railway_13",
+        "hist_shivaji_10"
+      ],
+      "category": "geopolitics",
+      "topic": "अंतरिक्ष शक्ति (Space Power)",
+      "title": "चंद्रमा के दक्षिणी ध्रुव पर उतरने वाला दुनिया का पहला देश कौन सा है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b198b6c9aa0c02270c60aa1",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "instagram",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-09T17:11:12.145Z",
+      "answer": "D) भारत (चंद्रयान-3 मिशन 23 अगस्त 2023)"
+    },
+    {
+      "id": "stat_cleanest_city_28",
+      "questionIds": [
+        "stat_cleanest_city_28",
+        "math_triangle_angle_11",
+        "geo_passport_03",
+        "pol_money_bill_13",
+        "pol_joint_sitting_20"
+      ],
+      "category": "static_gk",
+      "topic": "स्वच्छ भारत (Cleanest City Survey)",
+      "title": "भारत का सबसे स्वच्छ शहर कौन सा है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b1a346d5bd1bb43b67be8c1",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 44,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-10T05:12:04.639Z",
+      "answer": "C) इंदौर (मध्य प्रदेश)"
+    },
+    {
+      "id": "geo_nato_09",
+      "questionIds": [
+        "geo_nato_09",
+        "stat_waterfall_10",
+        "stat_temple_16",
+        "stat_island_17",
+        "stat_standard_time_22"
+      ],
+      "category": "geopolitics",
+      "topic": "सैन्य गठबंधन (Military Alliance)",
+      "title": "नाटो (NATO) सैन्य गठबंधन में वर्तमान में कुल कितने सदस्य देश हैं?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b1af2c8efccaf53cd38d42a",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "instagram",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-10T18:44:25.665Z",
+      "answer": "A) 32 देश (नवीनतम सदस्य: स्वीडन 2024)"
     }
   ]
 }
