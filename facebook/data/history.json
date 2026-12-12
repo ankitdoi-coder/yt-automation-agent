@@ -353,7 +353,12 @@
     "math_average_08",
     "hist_shivaji_10",
     "pol_languages_17",
-    "geo_gdp_10"
+    "geo_gdp_10",
+    "hist_jallianwala_04",
+    "pol_joint_sitting_20",
+    "math_square_06",
+    "stat_waterfall_10",
+    "hist_azadhind_06"
   ],
   "uploads": [
     {
@@ -2592,6 +2597,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-12T07:11:17.171Z",
       "answer": "C) शंघाई (चीन - New Development Bank)"
+    },
+    {
+      "id": "hist_jallianwala_04",
+      "questionIds": [
+        "hist_jallianwala_04",
+        "pol_joint_sitting_20",
+        "math_square_06",
+        "stat_waterfall_10",
+        "hist_azadhind_06"
+      ],
+      "category": "history",
+      "topic": "जलियांवाला बाग (13 April 1919)",
+      "title": "जलियांवाला बाग नरसंहार का आदेश किस अंग्रेज अधिकारी ने दिया था?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b1d95772b321c9057e14652",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "instagram",
+      "hookScore": 47,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-12T18:42:44.263Z",
+      "answer": "A) जनरल डायर (Reginald Dyer)"
     }
   ]
 }
