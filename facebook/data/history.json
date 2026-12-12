@@ -358,7 +358,12 @@
     "pol_joint_sitting_20",
     "math_square_06",
     "stat_waterfall_10",
-    "hist_azadhind_06"
+    "hist_azadhind_06",
+    "stat_south_ganga_24",
+    "hist_aryasamaj_19",
+    "pol_voting_age_14",
+    "math_square_06",
+    "hist_dandi_03"
   ],
   "uploads": [
     {
@@ -2619,6 +2624,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-12T18:42:44.263Z",
       "answer": "A) जनरल डायर (Reginald Dyer)"
+    },
+    {
+      "id": "stat_south_ganga_24",
+      "questionIds": [
+        "stat_south_ganga_24",
+        "hist_aryasamaj_19",
+        "pol_voting_age_14",
+        "math_square_06",
+        "hist_dandi_03"
+      ],
+      "category": "static_gk",
+      "topic": "दक्षिण भारत की नदियां (Peninsular Rivers)",
+      "title": "दक्षिण भारत की सबसे लंबी नदी गोदावरी को क्या कहा जाता है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b1d97639a6c46fe96567cc7",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-12T18:51:24.568Z",
+      "answer": "B) गोदावरी (लंबाई: 1,465 किमी)"
     }
   ]
 }
