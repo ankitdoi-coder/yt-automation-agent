@@ -348,7 +348,12 @@
     "geo_border_14",
     "stat_lake_05",
     "stat_railway_13",
-    "hist_bengal_14"
+    "hist_bengal_14",
+    "geo_brics_18",
+    "math_average_08",
+    "hist_shivaji_10",
+    "pol_languages_17",
+    "geo_gdp_10"
   ],
   "uploads": [
     {
@@ -2565,6 +2570,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-11T20:01:59.289Z",
       "answer": "C) यकृत / लिवर (वजन ~1.5 किग्रा)"
+    },
+    {
+      "id": "geo_brics_18",
+      "questionIds": [
+        "geo_brics_18",
+        "math_average_08",
+        "hist_shivaji_10",
+        "pol_languages_17",
+        "geo_gdp_10"
+      ],
+      "category": "geopolitics",
+      "topic": "अंतरराष्ट्रीय संगठन (Global Alliances)",
+      "title": "ब्रिक्स (BRICS) बैंक का मुख्यालय किस शहर में स्थित है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b1cf36ec9b3e8768b1e8f2a",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-12T07:11:17.171Z",
+      "answer": "C) शंघाई (चीन - New Development Bank)"
     }
   ]
 }
