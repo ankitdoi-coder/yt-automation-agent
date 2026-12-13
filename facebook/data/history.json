@@ -373,7 +373,12 @@
     "hist_bengal_14",
     "stat_waterfall_10",
     "sci_bulb_gas_19",
-    "sci_mars_red_13"
+    "sci_mars_red_13",
+    "math_speed_12",
+    "geo_island_13",
+    "math_average_08",
+    "sci_vitaminc_08",
+    "math_triangle_angle_11"
   ],
   "uploads": [
     {
@@ -2700,6 +2705,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-13T18:11:04.040Z",
       "answer": "D) 625 (2 × 3 = 6, 25)"
+    },
+    {
+      "id": "math_speed_12",
+      "questionIds": [
+        "math_speed_12",
+        "geo_island_13",
+        "math_average_08",
+        "sci_vitaminc_08",
+        "math_triangle_angle_11"
+      ],
+      "category": "math_quiz",
+      "topic": "गति और दूरी (Speed Calculation)",
+      "title": "यदि एक धावक 100 मीटर 10 सेकंड में दौड़ता है, तो गति किमी/घंटा में क्या है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b1ee184e2b726c7d671abc1",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-13T18:19:43.855Z",
+      "answer": "A) 36 km/h (10 m/s × 18/5 = 36)"
     }
   ]
 }
