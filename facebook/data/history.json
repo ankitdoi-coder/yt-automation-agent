@@ -368,7 +368,12 @@
     "sci_laser_01",
     "geo_gdp_10",
     "hist_bengal_14",
-    "math_speed_12"
+    "math_speed_12",
+    "math_square_06",
+    "hist_bengal_14",
+    "stat_waterfall_10",
+    "sci_bulb_gas_19",
+    "sci_mars_red_13"
   ],
   "uploads": [
     {
@@ -2673,6 +2678,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-13T05:42:52.384Z",
       "answer": "D) भारत के राष्ट्रपति (President)"
+    },
+    {
+      "id": "math_square_06",
+      "questionIds": [
+        "math_square_06",
+        "hist_bengal_14",
+        "stat_waterfall_10",
+        "sci_bulb_gas_19",
+        "sci_mars_red_13"
+      ],
+      "category": "math_quiz",
+      "topic": "वर्ग ट्रिक्स (Fast Squares)",
+      "title": "25 का वर्ग (Square of 25) क्या होगा?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b1edf769fd701e6d166bad3",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "instagram",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-13T18:11:04.040Z",
+      "answer": "D) 625 (2 × 3 = 6, 25)"
     }
   ]
 }
