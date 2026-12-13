@@ -363,7 +363,12 @@
     "hist_aryasamaj_19",
     "pol_voting_age_14",
     "math_square_06",
-    "hist_dandi_03"
+    "hist_dandi_03",
+    "pol_governor_18",
+    "sci_laser_01",
+    "geo_gdp_10",
+    "hist_bengal_14",
+    "math_speed_12"
   ],
   "uploads": [
     {
@@ -2646,6 +2651,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-12T18:51:24.568Z",
       "answer": "B) गोदावरी (लंबाई: 1,465 किमी)"
+    },
+    {
+      "id": "pol_governor_18",
+      "questionIds": [
+        "pol_governor_18",
+        "sci_laser_01",
+        "geo_gdp_10",
+        "hist_bengal_14",
+        "math_speed_12"
+      ],
+      "category": "polity",
+      "topic": "राज्यपाल (Governor of State)",
+      "title": "किसी राज्य के राज्यपाल की नियुक्ति कौन करता है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b1e3035b85c1cdb5207a5cd",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-13T05:42:52.384Z",
+      "answer": "D) भारत के राष्ट्रपति (President)"
     }
   ]
 }
