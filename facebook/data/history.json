@@ -393,7 +393,12 @@
     "pol_duties_16",
     "math_cube_07",
     "geo_oil_05",
-    "sci_ant_acid_06"
+    "sci_ant_acid_06",
+    "geo_oil_05",
+    "stat_pass_14",
+    "hist_quitindia_05",
+    "pol_emergency_15",
+    "pol_voting_age_14"
   ],
   "uploads": [
     {
@@ -2808,6 +2813,28 @@
       "hookFormula": "The Clock",
       "uploadedAt": "2026-12-14T19:50:18.112Z",
       "answer": "C) इब्राहिम लोदी (दिल्ली सल्तनत का अंत)"
+    },
+    {
+      "id": "geo_oil_05",
+      "questionIds": [
+        "geo_oil_05",
+        "stat_pass_14",
+        "hist_quitindia_05",
+        "pol_emergency_15",
+        "pol_voting_age_14"
+      ],
+      "category": "geopolitics",
+      "topic": "ऊर्जा व भू-राजनीति (Global Energy)",
+      "title": "दुनिया में कच्चे तेल का सबसे बड़ा प्रमाणित भंडार किस देश में है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b2049fc1c10182e4bed807f",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-14T19:57:27.841Z",
+      "answer": "A) वेनेजुएला (303 अरब बैरल से अधिक)"
     }
   ]
 }
