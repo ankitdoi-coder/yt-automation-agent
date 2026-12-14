@@ -378,7 +378,12 @@
     "geo_island_13",
     "math_average_08",
     "sci_vitaminc_08",
-    "math_triangle_angle_11"
+    "math_triangle_angle_11",
+    "hist_congress_12",
+    "stat_waterfall_10",
+    "pol_panchayat_12",
+    "pol_duties_16",
+    "hist_aryasamaj_19"
   ],
   "uploads": [
     {
@@ -2727,6 +2732,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-13T18:19:43.855Z",
       "answer": "A) 36 km/h (10 m/s × 18/5 = 36)"
+    },
+    {
+      "id": "hist_congress_12",
+      "questionIds": [
+        "hist_congress_12",
+        "stat_waterfall_10",
+        "pol_panchayat_12",
+        "pol_duties_16",
+        "hist_aryasamaj_19"
+      ],
+      "category": "history",
+      "topic": "भारतीय राष्ट्रीय कांग्रेस (INC 1885)",
+      "title": "भारतीय राष्ट्रीय कांग्रेस की स्थापना किस वर्ष हुई थी?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b1f7aa473fdf70508743d02",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 45,
+      "hookFormula": "The Clock",
+      "uploadedAt": "2026-12-14T05:13:54.723Z",
+      "answer": "A) 28 दिसंबर 1885 (बॉम्बे)"
     }
   ]
 }
