@@ -388,7 +388,12 @@
     "stat_notes_21",
     "geo_oil_05",
     "hist_shivaji_10",
-    "pol_first_speaker_19"
+    "pol_first_speaker_19",
+    "hist_panipat_09",
+    "pol_duties_16",
+    "math_cube_07",
+    "geo_oil_05",
+    "sci_ant_acid_06"
   ],
   "uploads": [
     {
@@ -2781,6 +2786,28 @@
       "hookFormula": "The Clock",
       "uploadedAt": "2026-12-14T05:19:10.882Z",
       "answer": "D) सिंगापुर (Singapore - 1943)"
+    },
+    {
+      "id": "hist_panipat_09",
+      "questionIds": [
+        "hist_panipat_09",
+        "pol_duties_16",
+        "math_cube_07",
+        "geo_oil_05",
+        "sci_ant_acid_06"
+      ],
+      "category": "history",
+      "topic": "पानीपत की लड़ाइयां (Battles of Panipat)",
+      "title": "पानीपत की पहली लड़ाई (1526) किसके बीच लड़ी गई थी?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b2048518a176632ab45704c",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "instagram",
+      "hookScore": 45,
+      "hookFormula": "The Clock",
+      "uploadedAt": "2026-12-14T19:50:18.112Z",
+      "answer": "C) इब्राहिम लोदी (दिल्ली सल्तनत का अंत)"
     }
   ]
 }
