@@ -403,7 +403,12 @@
     "pol_duties_16",
     "sci_diamond_carbon_16",
     "pol_joint_sitting_20",
-    "sci_laser_01"
+    "sci_laser_01",
+    "sci_water_density_17",
+    "sci_ant_acid_06",
+    "geo_border_14",
+    "geo_island_13",
+    "pol_president_age_05"
   ],
   "uploads": [
     {
@@ -2862,6 +2867,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-15T11:37:06.427Z",
       "answer": "C) 22 भाषाएं (मूल संविधान में 14 थीं)"
+    },
+    {
+      "id": "sci_water_density_17",
+      "questionIds": [
+        "sci_water_density_17",
+        "sci_ant_acid_06",
+        "geo_border_14",
+        "geo_island_13",
+        "pol_president_age_05"
+      ],
+      "category": "general_science",
+      "topic": "जल का असामान्य प्रसार (Anomalous Expansion)",
+      "title": "जल का अधिकतम घनत्व किस तापमान पर होता है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b21ce7ce3483faa06ee53bf",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "instagram",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-15T23:35:06.115Z",
+      "answer": "C) 4°C पर (आयतन न्यूनतम होता है)"
     }
   ]
 }
