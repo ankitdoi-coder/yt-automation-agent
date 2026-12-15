@@ -398,7 +398,12 @@
     "stat_pass_14",
     "hist_quitindia_05",
     "pol_emergency_15",
-    "pol_voting_age_14"
+    "pol_voting_age_14",
+    "pol_languages_17",
+    "pol_duties_16",
+    "sci_diamond_carbon_16",
+    "pol_joint_sitting_20",
+    "sci_laser_01"
   ],
   "uploads": [
     {
@@ -2835,6 +2840,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-14T19:57:27.841Z",
       "answer": "A) वेनेजुएला (303 अरब बैरल से अधिक)"
+    },
+    {
+      "id": "pol_languages_17",
+      "questionIds": [
+        "pol_languages_17",
+        "pol_duties_16",
+        "sci_diamond_carbon_16",
+        "pol_joint_sitting_20",
+        "sci_laser_01"
+      ],
+      "category": "polity",
+      "topic": "आधिकारिक भाषाएं (8th Schedule)",
+      "title": "संविधान की 8वीं अनुसूची में कुल कितनी भाषाएं हैं?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b21262fe033867ec1e19aac",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-15T11:37:06.427Z",
+      "answer": "C) 22 भाषाएं (मूल संविधान में 14 थीं)"
     }
   ]
 }
