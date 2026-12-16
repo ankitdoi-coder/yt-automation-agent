@@ -413,7 +413,12 @@
     "geo_island_13",
     "stat_waterfall_10",
     "geo_border_14",
-    "stat_lake_05"
+    "stat_lake_05",
+    "stat_island_17",
+    "geo_suez_06",
+    "stat_border_06",
+    "pol_father_01",
+    "pol_president_age_05"
   ],
   "uploads": [
     {
@@ -2916,6 +2921,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-15T23:44:17.504Z",
       "answer": "C) 42वां संविधान संशोधन (1976)"
+    },
+    {
+      "id": "stat_island_17",
+      "questionIds": [
+        "stat_island_17",
+        "geo_suez_06",
+        "stat_border_06",
+        "pol_father_01",
+        "pol_president_age_05"
+      ],
+      "category": "static_gk",
+      "topic": "नदी द्वीप (River Islands)",
+      "title": "माजुली नदी द्वीप किस नदी पर स्थित है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b223868c6872dd6fd6744f3",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-16T07:07:06.061Z",
+      "answer": "A) ब्रह्मपुत्र नदी (असम)"
     }
   ]
 }
