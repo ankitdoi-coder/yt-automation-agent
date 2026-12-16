@@ -418,7 +418,12 @@
     "geo_suez_06",
     "stat_border_06",
     "pol_father_01",
-    "pol_president_age_05"
+    "pol_president_age_05",
+    "stat_temple_16",
+    "stat_notes_21",
+    "sci_dna_structure_18",
+    "sci_vitaminc_08",
+    "sci_ant_acid_06"
   ],
   "uploads": [
     {
@@ -2943,6 +2948,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-16T07:07:06.061Z",
       "answer": "A) ब्रह्मपुत्र नदी (असम)"
+    },
+    {
+      "id": "stat_temple_16",
+      "questionIds": [
+        "stat_temple_16",
+        "stat_notes_21",
+        "sci_dna_structure_18",
+        "sci_vitaminc_08",
+        "sci_ant_acid_06"
+      ],
+      "category": "static_gk",
+      "topic": "भारतीय विरासत (Heritage Sites)",
+      "title": "किस प्रसिद्ध मंदिर को 'ब्लैक पगोडा' भी कहा जाता है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b22a37d1f63e00313c2aaf9",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "instagram",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-16T14:44:17.874Z",
+      "answer": "B) कोणार्क सूर्य मंदिर (ओडिशा)"
     }
   ]
 }
