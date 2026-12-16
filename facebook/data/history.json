@@ -423,7 +423,12 @@
     "stat_notes_21",
     "sci_dna_structure_18",
     "sci_vitaminc_08",
-    "sci_ant_acid_06"
+    "sci_ant_acid_06",
+    "math_percent_10",
+    "hist_aryasamaj_19",
+    "stat_notes_19",
+    "geo_military_02",
+    "stat_ports_23"
   ],
   "uploads": [
     {
@@ -2970,6 +2975,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-16T14:44:17.874Z",
       "answer": "B) कोणार्क सूर्य मंदिर (ओडिशा)"
+    },
+    {
+      "id": "math_percent_10",
+      "questionIds": [
+        "math_percent_10",
+        "hist_aryasamaj_19",
+        "stat_notes_19",
+        "geo_military_02",
+        "stat_ports_23"
+      ],
+      "category": "math_quiz",
+      "topic": "प्रतिशत (Percentage Trick)",
+      "title": "किसी संख्या का 20% यदि 80 है, तो वह संख्या क्या होगी?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b22a46d3859e54c939447c0",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-16T14:47:50.911Z",
+      "answer": "D) 400 (80 × 5 = 400)"
     }
   ]
 }
