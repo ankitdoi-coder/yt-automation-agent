@@ -428,7 +428,12 @@
     "hist_aryasamaj_19",
     "stat_notes_19",
     "geo_military_02",
-    "stat_ports_23"
+    "stat_ports_23",
+    "math_clock_05",
+    "geo_nuke_01",
+    "sci_powerhouse_cell_20",
+    "pol_money_bill_13",
+    "stat_pass_14"
   ],
   "uploads": [
     {
@@ -2997,6 +3002,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-16T14:47:50.911Z",
       "answer": "D) 400 (80 × 5 = 400)"
+    },
+    {
+      "id": "math_clock_05",
+      "questionIds": [
+        "math_clock_05",
+        "geo_nuke_01",
+        "sci_powerhouse_cell_20",
+        "pol_money_bill_13",
+        "stat_pass_14"
+      ],
+      "category": "math_quiz",
+      "topic": "घड़ी का कोण (Clock Angles)",
+      "title": "घड़ी में ठीक 3:00 बजे दोनों सुइयों के बीच कितने डिग्री का कोण होता है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b230de18943693c43572276",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-16T22:18:18.393Z",
+      "answer": "C) 90° (समकोण / Right Angle)"
     }
   ]
 }
