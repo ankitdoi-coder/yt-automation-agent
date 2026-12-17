@@ -433,7 +433,12 @@
     "geo_nuke_01",
     "sci_powerhouse_cell_20",
     "pol_money_bill_13",
-    "stat_pass_14"
+    "stat_pass_14",
+    "pol_article21_03",
+    "pol_money_bill_13",
+    "sci_vitaminc_08",
+    "geo_border_14",
+    "sci_blood_bank_03"
   ],
   "uploads": [
     {
@@ -3024,6 +3029,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-16T22:18:18.393Z",
       "answer": "C) 90° (समकोण / Right Angle)"
+    },
+    {
+      "id": "pol_article21_03",
+      "questionIds": [
+        "pol_article21_03",
+        "pol_money_bill_13",
+        "sci_vitaminc_08",
+        "geo_border_14",
+        "sci_blood_bank_03"
+      ],
+      "category": "polity",
+      "topic": "मौलिक अधिकार (Fundamental Rights)",
+      "title": "संविधान का कौन सा अनुच्छेद जीवन का अधिकार देता है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b23b6665b7e81dfa6f21d16",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "instagram",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-17T10:16:52.429Z",
+      "answer": "B) अनुच्छेद 21 (Right to Life & Personal Liberty)"
     }
   ]
 }
