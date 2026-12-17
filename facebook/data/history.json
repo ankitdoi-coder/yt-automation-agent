@@ -448,7 +448,12 @@
     "stat_pass_14",
     "hist_bengal_14",
     "sci_ozone_layer_15",
-    "geo_island_13"
+    "geo_island_13",
+    "geo_island_13",
+    "hist_aryasamaj_19",
+    "geo_nuke_01",
+    "sci_bulb_gas_19",
+    "geo_military_02"
   ],
   "uploads": [
     {
@@ -3105,6 +3110,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-17T19:12:09.910Z",
       "answer": "C) आयरन ऑक्साइड (Iron Oxide / जंग)"
+    },
+    {
+      "id": "geo_island_13",
+      "questionIds": [
+        "geo_island_13",
+        "hist_aryasamaj_19",
+        "geo_nuke_01",
+        "sci_bulb_gas_19",
+        "geo_military_02"
+      ],
+      "category": "geopolitics",
+      "topic": "विश्व भूगोल (World Geography)",
+      "title": "क्षेत्रफल की दृष्टि से दुनिया का सबसे बड़ा द्वीप कौन सा है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b2434a5d5798538e307c575",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "instagram",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-17T19:15:30.656Z",
+      "answer": "A) ग्रीनलैंड (डेनमार्क का स्वायत्त क्षेत्र)"
     }
   ]
 }
