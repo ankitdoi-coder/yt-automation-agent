@@ -438,7 +438,12 @@
     "pol_money_bill_13",
     "sci_vitaminc_08",
     "geo_border_14",
-    "sci_blood_bank_03"
+    "sci_blood_bank_03",
+    "sci_vitamind_07",
+    "geo_hormuz_07",
+    "stat_border_06",
+    "geo_border_14",
+    "sci_mars_red_13"
   ],
   "uploads": [
     {
@@ -3051,6 +3056,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-17T10:16:52.429Z",
       "answer": "B) अनुच्छेद 21 (Right to Life & Personal Liberty)"
+    },
+    {
+      "id": "sci_vitamind_07",
+      "questionIds": [
+        "sci_vitamind_07",
+        "geo_hormuz_07",
+        "stat_border_06",
+        "geo_border_14",
+        "sci_mars_red_13"
+      ],
+      "category": "general_science",
+      "topic": "विटामिन और पोषण (Vitamins)",
+      "title": "धूप से हमारे शरीर में कौन सा विटामिन संश्लेषित होता है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b23b823b5b6672d92107ff4",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 42,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-17T10:24:24.106Z",
+      "answer": "B) विटामिन D (कैल्सिफेरॉल)"
     }
   ]
 }
