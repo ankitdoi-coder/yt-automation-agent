@@ -443,7 +443,12 @@
     "geo_hormuz_07",
     "stat_border_06",
     "geo_border_14",
-    "sci_mars_red_13"
+    "sci_mars_red_13",
+    "sci_mars_red_13",
+    "stat_pass_14",
+    "hist_bengal_14",
+    "sci_ozone_layer_15",
+    "geo_island_13"
   ],
   "uploads": [
     {
@@ -3078,6 +3083,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-17T10:24:24.106Z",
       "answer": "B) विटामिन D (कैल्सिफेरॉल)"
+    },
+    {
+      "id": "sci_mars_red_13",
+      "questionIds": [
+        "sci_mars_red_13",
+        "stat_pass_14",
+        "hist_bengal_14",
+        "sci_ozone_layer_15",
+        "geo_island_13"
+      ],
+      "category": "general_science",
+      "topic": "मंगल ग्रह (Red Planet)",
+      "title": "मंगल ग्रह लाल रंग का क्यों दिखाई देता है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b2433dc38e35ca5afa7338a",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-17T19:12:09.910Z",
+      "answer": "C) आयरन ऑक्साइड (Iron Oxide / जंग)"
     }
   ]
 }
