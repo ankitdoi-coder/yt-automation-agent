@@ -468,7 +468,12 @@
     "sci_diamond_carbon_16",
     "pol_pm_age_06",
     "geo_military_02",
-    "geo_hormuz_07"
+    "geo_hormuz_07",
+    "pol_president_age_05",
+    "pol_father_01",
+    "hist_aryasamaj_19",
+    "geo_gdp_10",
+    "hist_dandi_03"
   ],
   "uploads": [
     {
@@ -3213,6 +3218,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-18T19:09:23.430Z",
       "answer": "C) उमलिंग ला (लद्दाख - 19,024 फीट)"
+    },
+    {
+      "id": "pol_president_age_05",
+      "questionIds": [
+        "pol_president_age_05",
+        "pol_father_01",
+        "hist_aryasamaj_19",
+        "geo_gdp_10",
+        "hist_dandi_03"
+      ],
+      "category": "polity",
+      "topic": "भारत के राष्ट्रपति (President of India)",
+      "title": "भारत का राष्ट्रपति बनने के लिए न्यूनतम आयु क्या होनी चाहिए?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b2585aa5aa0ac014eef4233",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "instagram",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-18T19:13:33.500Z",
+      "answer": "C) 35 वर्ष (Article 58)"
     }
   ]
 }
