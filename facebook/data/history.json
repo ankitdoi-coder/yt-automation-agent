@@ -458,7 +458,12 @@
     "hist_ironman_17",
     "sci_diamond_carbon_16",
     "stat_notes_19",
-    "sci_ant_acid_06"
+    "sci_ant_acid_06",
+    "geo_border_14",
+    "hist_bengal_14",
+    "hist_ironman_17",
+    "geo_un_veto_08",
+    "stat_pass_14"
   ],
   "uploads": [
     {
@@ -3159,6 +3164,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-18T09:56:58.698Z",
       "answer": "A) श्री सिद्धारूढ़ स्वामीजी हुबली स्टेशन (कर्नाटक - 1,507 मीटर)"
+    },
+    {
+      "id": "geo_border_14",
+      "questionIds": [
+        "geo_border_14",
+        "hist_bengal_14",
+        "hist_ironman_17",
+        "geo_un_veto_08",
+        "stat_pass_14"
+      ],
+      "category": "geopolitics",
+      "topic": "अंतरराष्ट्रीय सीमाएं (World Borders)",
+      "title": "दुनिया की सबसे लंबी अंतरराष्ट्रीय थल सीमा किन दो देशों के बीच है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b2504f12adda57c8f280fdf",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-18T10:04:22.478Z",
+      "answer": "C) अमेरिका और कनाडा (8,891 किमी)"
     }
   ]
 }
