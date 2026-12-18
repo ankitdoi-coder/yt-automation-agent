@@ -453,7 +453,12 @@
     "hist_aryasamaj_19",
     "geo_nuke_01",
     "sci_bulb_gas_19",
-    "geo_military_02"
+    "geo_military_02",
+    "stat_railway_13",
+    "hist_ironman_17",
+    "sci_diamond_carbon_16",
+    "stat_notes_19",
+    "sci_ant_acid_06"
   ],
   "uploads": [
     {
@@ -3132,6 +3137,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-17T19:15:30.656Z",
       "answer": "A) ग्रीनलैंड (डेनमार्क का स्वायत्त क्षेत्र)"
+    },
+    {
+      "id": "stat_railway_13",
+      "questionIds": [
+        "stat_railway_13",
+        "hist_ironman_17",
+        "sci_diamond_carbon_16",
+        "stat_notes_19",
+        "sci_ant_acid_06"
+      ],
+      "category": "static_gk",
+      "topic": "भारतीय रेलवे (Indian Railways)",
+      "title": "दुनिया का सबसे लंबा रेलवे प्लेटफॉर्म भारत के किस स्टेशन पर है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b25032dd671f5e722748b4b",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "instagram",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-18T09:56:58.698Z",
+      "answer": "A) श्री सिद्धारूढ़ स्वामीजी हुबली स्टेशन (कर्नाटक - 1,507 मीटर)"
     }
   ]
 }
