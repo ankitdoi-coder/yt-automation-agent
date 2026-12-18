@@ -463,7 +463,12 @@
     "hist_bengal_14",
     "hist_ironman_17",
     "geo_un_veto_08",
-    "stat_pass_14"
+    "stat_pass_14",
+    "stat_pass_14",
+    "sci_diamond_carbon_16",
+    "pol_pm_age_06",
+    "geo_military_02",
+    "geo_hormuz_07"
   ],
   "uploads": [
     {
@@ -3186,6 +3191,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-18T10:04:22.478Z",
       "answer": "C) अमेरिका और कनाडा (8,891 किमी)"
+    },
+    {
+      "id": "stat_pass_14",
+      "questionIds": [
+        "stat_pass_14",
+        "sci_diamond_carbon_16",
+        "pol_pm_age_06",
+        "geo_military_02",
+        "geo_hormuz_07"
+      ],
+      "category": "static_gk",
+      "topic": "पर्वतीय दर्रे (Mountain Passes)",
+      "title": "दुनिया की सबसे ऊंची मोटर वाहन चलाने योग्य सड़क किस दर्रे पर है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b258494a6ce1ea8e0924b47",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-18T19:09:23.430Z",
+      "answer": "C) उमलिंग ला (लद्दाख - 19,024 फीट)"
     }
   ]
 }
