@@ -478,7 +478,12 @@
     "hist_aryasamaj_19",
     "sci_powerhouse_cell_20",
     "geo_hormuz_07",
-    "hist_quitindia_05"
+    "hist_quitindia_05",
+    "geo_hormuz_07",
+    "stat_tropic_08",
+    "hist_ironman_17",
+    "sci_laser_01",
+    "pol_rights_count_08"
   ],
   "uploads": [
     {
@@ -3267,6 +3272,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-19T09:31:58.216Z",
       "answer": "A) 73वां संविधान संशोधन (1992)"
+    },
+    {
+      "id": "geo_hormuz_07",
+      "questionIds": [
+        "geo_hormuz_07",
+        "stat_tropic_08",
+        "hist_ironman_17",
+        "sci_laser_01",
+        "pol_rights_count_08"
+      ],
+      "category": "geopolitics",
+      "topic": "अंतरराष्ट्रीय जलडमरूमध्य (Straits)",
+      "title": "दुनिया के 20% कच्चे तेल का परिवहन किस जलडमरूमध्य से होता है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b264fe897960ab9278d0209",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 42,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-19T09:36:18.043Z",
+      "answer": "D) हॉर्मुज जलडमरूमध्य (Strait of Hormuz)"
     }
   ]
 }
