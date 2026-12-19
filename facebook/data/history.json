@@ -473,7 +473,12 @@
     "pol_father_01",
     "hist_aryasamaj_19",
     "geo_gdp_10",
-    "hist_dandi_03"
+    "hist_dandi_03",
+    "pol_panchayat_12",
+    "hist_aryasamaj_19",
+    "sci_powerhouse_cell_20",
+    "geo_hormuz_07",
+    "hist_quitindia_05"
   ],
   "uploads": [
     {
@@ -3240,6 +3245,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-18T19:13:33.500Z",
       "answer": "C) 35 वर्ष (Article 58)"
+    },
+    {
+      "id": "pol_panchayat_12",
+      "questionIds": [
+        "pol_panchayat_12",
+        "hist_aryasamaj_19",
+        "sci_powerhouse_cell_20",
+        "geo_hormuz_07",
+        "hist_quitindia_05"
+      ],
+      "category": "polity",
+      "topic": "पंचायती राज (Panchayati Raj)",
+      "title": "पंचायती राज को संवैधानिक दर्जा किस संशोधन से मिला?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b264ee0d10b7481b3697541",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "instagram",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-19T09:31:58.216Z",
+      "answer": "A) 73वां संविधान संशोधन (1992)"
     }
   ]
 }
