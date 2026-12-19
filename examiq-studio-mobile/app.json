@@ -81,14 +81,13 @@
       "expo-video",
       "./plugins/withGradleMemory",
       [
-        "react-native-google-mobile-ads",
-        {
-          "androidAppId": "ca-app-pub-3940256099942544~3347511713"
-        }
+        "./plugins/withUnityAds",
+        { "gameId": "800543750" }
       ]
     ],
     "scheme": "com.examiq.studio",
     "extra": {
+      "unityAdsGameId": "800543750",
       "router": {
         "origin": false,
         "asyncRoutes": {
