@@ -1,0 +1,3 @@
+file 'D:/youtube-automation-agent/runs/premium-test-1796142450279/audio/slide_000.wav'
+file 'D:/youtube-automation-agent/runs/premium-test-1796142450279/audio/slide_001.wav'
+file 'D:/youtube-automation-agent/runs/premium-test-1796142450279/audio/slide_002.wav'

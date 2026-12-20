@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-11-21T08:50:05.755Z",
+  "date": "2026-11-21",
+  "isRegressionRevert": false,
+  "totalProposalsGenerated": 0,
+  "proposalsApproved": 0,
+  "proposals": [],
+  "exploreExploitDistribution": {
+    "exploit": 0.7,
+    "explore": 0.3
+  },
+  "applied": false
+}

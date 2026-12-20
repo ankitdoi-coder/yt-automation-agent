@@ -71,6 +71,7 @@ build/
 !examples/*.png
 !examples/*.jpg
 !assets/youtube-automation-agent.jpg
+!examiq-studio-mobile/assets/**/*.png
 
 # Backup files
 *.backup

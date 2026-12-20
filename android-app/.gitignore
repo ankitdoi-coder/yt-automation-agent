@@ -1,0 +1,33 @@
+# Machine / Gradle
+local.properties
+.gradle/
+build/
+app/build/
+*/build/
+
+# Keystore & Secrets (NEVER commit)
+*.keystore
+*.jks
+*.p12
+.env
+*.env
+credentials.json
+tokens.json
+google-services.json
+
+# IDE / Build / OS
+.idea/
+*.iml
+.cxx/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+.DS_Store
+Thumbs.db
+
+# Override root .gitignore global *.wav / *.png ignores for bundled offline assets
+!app/src/main/assets/audio/*.wav
+!app/src/main/assets/images/*.png
+!app/src/main/res/**/*.png

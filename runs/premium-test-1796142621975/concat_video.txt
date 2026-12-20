@@ -1,0 +1,7 @@
+file 'D:/youtube-automation-agent/runs/premium-test-1796142621975/q1_question.png'
+duration 8.280
+file 'D:/youtube-automation-agent/runs/premium-test-1796142621975/q1_answer.png'
+duration 2.000
+file 'D:/youtube-automation-agent/runs/premium-test-1796142621975/q2_question.png'
+duration 6.840
+file 'D:/youtube-automation-agent/runs/premium-test-1796142621975/q2_question.png'

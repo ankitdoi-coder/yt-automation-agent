@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Smart Study Plus 2 Studio",
+    "name": "GK Quiz Studio",
     "slug": "examiq-studio",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -79,15 +79,10 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-video",
-      "./plugins/withGradleMemory",
-      [
-        "./plugins/withUnityAds",
-        { "gameId": "800543750" }
-      ]
+      "./plugins/withGradleMemory"
     ],
     "scheme": "com.examiq.studio",
     "extra": {
-      "unityAdsGameId": "800543750",
       "router": {
         "origin": false,
         "asyncRoutes": {

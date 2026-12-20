@@ -1,0 +1,49 @@
+{
+  "experiment_id": "exp_20261125_short_30s_hindi_hook",
+  "date": "2026-11-25",
+  "channel_id": "UCjh63suNzws9XB2sF1xKzyw",
+  "channel_handle": "@examiqbharat",
+  "prerequisite_bug_fixes": [
+    "Remove FFmpeg drawbox y=620 and duplicate y=0 in utils/ai-video-generator.js (L1429-1466)",
+    "Add position: static to .slide.quiz-short.clean .progress (L2246) so HTML gold bar stays under .meta",
+    "Fix removeControlCharacters newline stripping for descriptions (utils/youtube-metadata-validator.js:5-10,94) and \"10 में से 2\" copy (utils/long-video-seo-template.js:144)",
+    "Stop stacked atempo speed-up, export 44.1kHz stereo AAC with assets/audio/*.wav, avoid mid-video Gemini 429 -> google-tts switch",
+    "Add permissions: contents: write to .github/workflows/daily-video.yml and schedule Shorts at 07:15 IST & 18:00 IST"
+  ],
+  "variable": "short_format_duration_and_hindi_curiosity_hook",
+  "control": {
+    "question_count": 10,
+    "actual_duration_range_seconds": "59-82",
+    "hook": "generic_splash_10_mein_se_7",
+    "title_style": "english_80c_keyword_piped",
+    "nov21_25_median_views": 21.5
+  },
+  "variant": {
+    "question_count": 3,
+    "target_duration_seconds": 30,
+    "hook": "question_first_at_0s_curiosity_gap",
+    "pause_before_answer_seconds": 2.5,
+    "final_question_answer_withheld_for_comments": true,
+    "title_style": "hindi_curiosity_subtopic_under_55c",
+    "scheduled_publish_ist": [
+      "07:15",
+      "18:00"
+    ]
+  },
+  "success_metric": "averageViewPercentage >= 70%, median T+72h views >= 250, organic viewer comments >= 2 per Short",
+  "sample_size_target": 5,
+  "start_date": "2026-11-25",
+  "decision_date": "2026-11-29",
+  "status": "planned_pending_bug_fixes",
+  "today_topic": {
+    "allocation": "exploit_70pct",
+    "backlog_id": "tb_pol_amendments",
+    "cluster": "Indian Polity",
+    "subtopic": "Major Constitutional Amendments (42nd, 44th, 73rd, 86th)",
+    "backup_explore": {
+      "backlog_id": "tb_ca_oct_nov_2026",
+      "cluster": "Current Affairs",
+      "subtopic": "October-November 2026 Monthly Current Affairs"
+    }
+  }
+}
