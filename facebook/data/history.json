@@ -498,7 +498,12 @@
     "geo_military_02",
     "pol_pm_age_06",
     "hist_delhi_18",
-    "math_cube_07"
+    "math_cube_07",
+    "hist_delhi_18",
+    "geo_military_02",
+    "pol_pm_age_06",
+    "hist_aryasamaj_19",
+    "stat_volcano_09"
   ],
   "uploads": [
     {
@@ -3375,6 +3380,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-20T09:39:31.687Z",
       "answer": "D) सिंगापुर (Singapore)"
+    },
+    {
+      "id": "hist_delhi_18",
+      "questionIds": [
+        "hist_delhi_18",
+        "geo_military_02",
+        "pol_pm_age_06",
+        "hist_aryasamaj_19",
+        "stat_volcano_09"
+      ],
+      "category": "history",
+      "topic": "दिल्ली दरबार (Delhi Darbar 1911)",
+      "title": "भारत की राजधानी कलकत्ता से दिल्ली कब स्थानांतरित की गई?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b27a2f5bdec9be29ab95937",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 46,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-20T09:42:44.837Z",
+      "answer": "D) 1911 (आधिकारिक उद्घाटन 1931 में)"
     }
   ]
 }
