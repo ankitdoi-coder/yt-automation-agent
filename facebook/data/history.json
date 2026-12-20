@@ -503,7 +503,12 @@
     "geo_military_02",
     "pol_pm_age_06",
     "hist_aryasamaj_19",
-    "stat_volcano_09"
+    "stat_volcano_09",
+    "stat_soil_18",
+    "stat_ports_23",
+    "stat_lake_05",
+    "pol_rights_count_08",
+    "stat_richest_state_27"
   ],
   "uploads": [
     {
@@ -3402,6 +3407,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-20T09:42:44.837Z",
       "answer": "D) 1911 (आधिकारिक उद्घाटन 1931 में)"
+    },
+    {
+      "id": "stat_soil_18",
+      "questionIds": [
+        "stat_soil_18",
+        "stat_ports_23",
+        "stat_lake_05",
+        "pol_rights_count_08",
+        "stat_richest_state_27"
+      ],
+      "category": "static_gk",
+      "topic": "भारतीय मृदा (Indian Soils)",
+      "title": "कपास की खेती के लिए प्रसिद्ध 'रेगुड़ मिट्टी' को क्या कहा जाता है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b282173a7f6f591962c01d1",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-20T18:43:15.347Z",
+      "answer": "C) काली मिट्टी (Black Soil / Regur)"
     }
   ]
 }
