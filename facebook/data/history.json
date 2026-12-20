@@ -493,7 +493,12 @@
     "geo_nuke_01",
     "stat_lake_05",
     "stat_tropic_08",
-    "sci_vitaminc_08"
+    "sci_vitaminc_08",
+    "geo_passport_03",
+    "geo_military_02",
+    "pol_pm_age_06",
+    "hist_delhi_18",
+    "math_cube_07"
   ],
   "uploads": [
     {
@@ -3348,6 +3353,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-19T18:43:40.227Z",
       "answer": "C) मुंबई (महाराष्ट्र)"
+    },
+    {
+      "id": "geo_passport_03",
+      "questionIds": [
+        "geo_passport_03",
+        "geo_military_02",
+        "pol_pm_age_06",
+        "hist_delhi_18",
+        "math_cube_07"
+      ],
+      "category": "geopolitics",
+      "topic": "अंतरराष्ट्रीय संबंध (Global Index)",
+      "title": "दुनिया का सबसे शक्तिशाली पासपोर्ट किस देश का है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b27a22c720aa7fc69868e09",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "instagram",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-20T09:39:31.687Z",
+      "answer": "D) सिंगापुर (Singapore)"
     }
   ]
 }
