@@ -508,7 +508,12 @@
     "stat_ports_23",
     "stat_lake_05",
     "pol_rights_count_08",
-    "stat_richest_state_27"
+    "stat_richest_state_27",
+    "pol_voting_age_14",
+    "sci_dryice_11",
+    "math_prime_03",
+    "math_train_01",
+    "stat_volcano_09"
   ],
   "uploads": [
     {
@@ -3429,6 +3434,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-20T18:43:15.347Z",
       "answer": "C) काली मिट्टी (Black Soil / Regur)"
+    },
+    {
+      "id": "pol_voting_age_14",
+      "questionIds": [
+        "pol_voting_age_14",
+        "sci_dryice_11",
+        "math_prime_03",
+        "math_train_01",
+        "stat_volcano_09"
+      ],
+      "category": "polity",
+      "topic": "मतदान की आयु (Voting Age)",
+      "title": "मतदान की न्यूनतम आयु 21 से घटाकर 18 वर्ष किस संशोधन से हुई?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b28222e9a11628de625a809",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "instagram",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-20T18:46:08.125Z",
+      "answer": "D) 61वां संविधान संशोधन (1989)"
     }
   ]
 }
