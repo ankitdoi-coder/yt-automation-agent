@@ -523,7 +523,12 @@
     "sci_vitaminc_08",
     "stat_volcano_09",
     "geo_dollar_12",
-    "pol_joint_sitting_20"
+    "pol_joint_sitting_20",
+    "geo_military_02",
+    "stat_border_06",
+    "sci_dna_structure_18",
+    "stat_standard_time_22",
+    "geo_gdp_10"
   ],
   "uploads": [
     {
@@ -3510,6 +3515,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-21T11:11:37.955Z",
       "answer": "A) 5 (प्रथम n विषम संख्याओं का औसत n ही होता है)"
+    },
+    {
+      "id": "geo_military_02",
+      "questionIds": [
+        "geo_military_02",
+        "stat_border_06",
+        "sci_dna_structure_18",
+        "stat_standard_time_22",
+        "geo_gdp_10"
+      ],
+      "category": "geopolitics",
+      "topic": "ग्लोबल डिफेंस (Military Power)",
+      "title": "दुनिया की सबसे शक्तिशाली सेना किस देश की है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b29a400d683fd44a7592bc1",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "both",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-21T22:11:52.665Z",
+      "answer": "C) अमेरिका (USA)"
     }
   ]
 }
