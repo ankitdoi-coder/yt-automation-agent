@@ -513,7 +513,12 @@
     "sci_dryice_11",
     "math_prime_03",
     "math_train_01",
-    "stat_volcano_09"
+    "stat_volcano_09",
+    "pol_money_bill_13",
+    "math_age_logic_13",
+    "math_prime_03",
+    "math_pi_circle_15",
+    "sci_ozone_layer_15"
   ],
   "uploads": [
     {
@@ -3456,6 +3461,28 @@
       "hookFormula": "IAS Favorite",
       "uploadedAt": "2026-12-20T18:46:08.125Z",
       "answer": "D) 61वां संविधान संशोधन (1989)"
+    },
+    {
+      "id": "pol_money_bill_13",
+      "questionIds": [
+        "pol_money_bill_13",
+        "math_age_logic_13",
+        "math_prime_03",
+        "math_pi_circle_15",
+        "sci_ozone_layer_15"
+      ],
+      "category": "polity",
+      "topic": "धन विधेयक (Money Bill)",
+      "title": "कोई विधेयक 'धन विधेयक' है या नहीं, इसका निर्णय कौन करता है?",
+      "questionCount": 5,
+      "fbVideoId": null,
+      "zernioPostId": "6b29068fb5ca1df3250149e0",
+      "deliveryMode": "ZERNIO_API",
+      "platform": "instagram",
+      "hookScore": 43,
+      "hookFormula": "IAS Favorite",
+      "uploadedAt": "2026-12-21T11:00:08.296Z",
+      "answer": "C) लोकसभा अध्यक्ष (Lok Sabha Speaker)"
     }
   ]
 }
