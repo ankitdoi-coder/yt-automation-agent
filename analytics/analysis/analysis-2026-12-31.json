@@ -1,0 +1,459 @@
+{
+  "analyzedAt": "2026-12-31T12:38:48.841Z",
+  "channel": {
+    "channelId": "UCjh63suNzws9XB2sF1xKzyw",
+    "title": "ExamIQ",
+    "subscriberCount": 54,
+    "viewCount": 22254,
+    "videoCount": 230
+  },
+  "formatSummary": {
+    "shorts": {
+      "all": {
+        "count": 26,
+        "medianViews": 84,
+        "p75Views": 136.25,
+        "medianAVD": 37.5,
+        "medianAPV": 70.35,
+        "totalViews": 4870
+      },
+      "mature": {
+        "count": 23,
+        "medianViews": 84,
+        "p75Views": 128,
+        "medianAVD": 38,
+        "medianAPV": 73.3,
+        "totalViews": 4542
+      }
+    },
+    "longs": {
+      "all": {
+        "count": 24,
+        "medianViews": 117.5,
+        "p75Views": 300.5,
+        "medianAVD": 51,
+        "medianAPV": 62.9,
+        "totalViews": 7550
+      },
+      "mature": {
+        "count": 21,
+        "medianViews": 124,
+        "p75Views": 467,
+        "medianAVD": 51,
+        "medianAPV": 62.9,
+        "totalViews": 7358
+      }
+    }
+  },
+  "hypotheses": {
+    "titleStyle": {
+      "variantA": {
+        "name": "curiosity_lucent",
+        "sampleSize": 0,
+        "median": 0,
+        "lowerBound": 0,
+        "upperBound": 0,
+        "confidence": 0.9
+      },
+      "variantB": {
+        "name": "exam_targeted",
+        "sampleSize": 0,
+        "median": 0,
+        "lowerBound": 0,
+        "upperBound": 0,
+        "confidence": 0.9
+      },
+      "isConclusive": false,
+      "winner": null,
+      "reason": "Inconclusive: insufficient sample size (n=0 vs n=0, minimum required is 5)"
+    },
+    "shortsDuration": {
+      "variantA": {
+        "name": "45-60s",
+        "sampleSize": 26,
+        "median": 84,
+        "lowerBound": 53,
+        "upperBound": 108.5,
+        "confidence": 0.9
+      },
+      "variantB": {
+        "name": "<45s",
+        "sampleSize": 0,
+        "median": 0,
+        "lowerBound": 0,
+        "upperBound": 0,
+        "confidence": 0.9
+      },
+      "isConclusive": false,
+      "winner": null,
+      "reason": "Inconclusive: insufficient sample size (n=26 vs n=0, minimum required is 5)"
+    }
+  },
+  "topicPerformance": [
+    {
+      "topic": "Static GK",
+      "count": 16,
+      "shortsCount": 10,
+      "longsCount": 6,
+      "medianViews": 108.5,
+      "totalViews": 5162
+    },
+    {
+      "topic": "History",
+      "count": 11,
+      "shortsCount": 6,
+      "longsCount": 5,
+      "medianViews": 76,
+      "totalViews": 3762
+    },
+    {
+      "topic": "Constitution",
+      "count": 11,
+      "shortsCount": 3,
+      "longsCount": 8,
+      "medianViews": 118,
+      "totalViews": 2508
+    },
+    {
+      "topic": "General Science",
+      "count": 10,
+      "shortsCount": 7,
+      "longsCount": 3,
+      "medianViews": 77.5,
+      "totalViews": 945
+    },
+    {
+      "topic": "Geography",
+      "count": 2,
+      "shortsCount": 0,
+      "longsCount": 2,
+      "medianViews": 21.5,
+      "totalViews": 43
+    }
+  ],
+  "regressionAlert": {
+    "isDetected": true,
+    "dropPercent": 50,
+    "recent3AvgViews": 371,
+    "prior14AvgViews": 747,
+    "correlatedCommits": [
+      {
+        "hash": "58541c7",
+        "message": "docs: update README to showcase GK Quiz Studio SaaS and custom architecture [skip ci]"
+      },
+      {
+        "hash": "83d7b94",
+        "message": "chore(analytics): automated snapshot and reports for 2026-12-28"
+      },
+      {
+        "hash": "dc1db85",
+        "message": "chore(instagram): update reels delivery history and content plans [skip ci]"
+      },
+      {
+        "hash": "b722c78",
+        "message": "chore(analytics): automated snapshot and reports for 2026-12-25"
+      },
+      {
+        "hash": "c7d5e30",
+        "message": "chore(analytics): automated snapshot and reports for 2026-12-22"
+      }
+    ],
+    "recommendedAction": "Propose revert to last known-good configuration"
+  },
+  "audienceHealth": {
+    "age65Share": 2,
+    "age18To34Share": 57.300000000000004,
+    "isTargetAspirantDominant": true,
+    "diagnosis": "Healthy: Core aspirant age groups (18-34) dominate the demographic distribution."
+  },
+  "qualityAudit": {
+    "inspectedCount": 10,
+    "issueCount": 0,
+    "issues": []
+  },
+  "top5Videos": [
+    {
+      "id": "cPoF1gMNW-4",
+      "title": "#gk #examineegk #gkquiz #biology #biologyquestion #gkquestion",
+      "description": "",
+      "publishedAt": "2026-12-18T07:16:42.000Z",
+      "ageHours": 317.4,
+      "isMature": true,
+      "durationSec": 81,
+      "isShort": false,
+      "views": 2264,
+      "publicViews": 2264,
+      "watchMinutes": 916,
+      "avdSec": 51,
+      "apvPct": 63.7,
+      "likes": 39,
+      "comments": 0,
+      "subsGained": 7,
+      "tags": [],
+      "titleStyle": "standard",
+      "durationBucket": "1-3m",
+      "topicCluster": "Static GK",
+      "pubHourIst": 12
+    },
+    {
+      "id": "q5Wvxw0k2no",
+      "title": "General Science Gk Question and answer #gk #gkquiz #इतिहासके10प्रश्र #gkinhindi",
+      "description": "",
+      "publishedAt": "2026-12-20T11:28:56.000Z",
+      "ageHours": 265.2,
+      "isMature": true,
+      "durationSec": 51,
+      "isShort": true,
+      "views": 1760,
+      "publicViews": 1760,
+      "watchMinutes": 397,
+      "avdSec": 31,
+      "apvPct": 62,
+      "likes": 24,
+      "comments": 0,
+      "subsGained": 5,
+      "tags": [],
+      "titleStyle": "standard",
+      "durationBucket": "45-60s",
+      "topicCluster": "History",
+      "pubHourIst": 16
+    },
+    {
+      "id": "DfWCdEGLraY",
+      "title": "Indian history GK question answer GK question and answer Indian histry",
+      "description": "",
+      "publishedAt": "2026-12-20T11:44:09.000Z",
+      "ageHours": 264.9,
+      "isMature": true,
+      "durationSec": 129,
+      "isShort": false,
+      "views": 1086,
+      "publicViews": 1086,
+      "watchMinutes": 589,
+      "avdSec": 62,
+      "apvPct": 48.2,
+      "likes": 24,
+      "comments": 9,
+      "subsGained": 2,
+      "tags": [],
+      "titleStyle": "standard",
+      "durationBucket": "1-3m",
+      "topicCluster": "History",
+      "pubHourIst": 16
+    },
+    {
+      "id": "fiVqC_Ew_vk",
+      "title": "indian polity gk quiz gk questions answers #gk #gkquiz #samanyagk #gkinhindi #staticgk",
+      "description": "",
+      "publishedAt": "2026-12-25T16:23:10.000Z",
+      "ageHours": 140.3,
+      "isMature": true,
+      "durationSec": 46,
+      "isShort": true,
+      "views": 1068,
+      "publicViews": 1072,
+      "watchMinutes": 267,
+      "avdSec": 35,
+      "apvPct": 76.4,
+      "likes": 42,
+      "comments": 0,
+      "subsGained": 4,
+      "tags": [],
+      "titleStyle": "standard",
+      "durationBucket": "45-60s",
+      "topicCluster": "Constitution",
+      "pubHourIst": 21
+    },
+    {
+      "id": "sU4dnv5OExI",
+      "title": "#gk #gkquiz #biology #examineegk #samanyagk #gkinhindi",
+      "description": "",
+      "publishedAt": "2026-12-21T14:03:35.000Z",
+      "ageHours": 238.6,
+      "isMature": true,
+      "durationSec": 81,
+      "isShort": false,
+      "views": 919,
+      "publicViews": 919,
+      "watchMinutes": 347,
+      "avdSec": 46,
+      "apvPct": 57,
+      "likes": 19,
+      "comments": 0,
+      "subsGained": 3,
+      "tags": [],
+      "titleStyle": "standard",
+      "durationBucket": "1-3m",
+      "topicCluster": "Static GK",
+      "pubHourIst": 19
+    }
+  ],
+  "bottom5Videos": [
+    {
+      "id": "zHNhLSt6Yig",
+      "title": "Static GK Part 13 | Static GK Question Answers | GK Questions Quiz #shorts",
+      "description": "🎯 Static GK Part 13 | Static GK Question Answers | GK Questions Quiz #shortsStatic GK (2026) — दम है तो 10 में से 2 सही करके दिखाओ! SSC, Railway, Police व UPSC Prelims के लिए Rapid-Fire GK Test।💬 सवाल नंबर 10 का सही जवाब और अपना स्कोर (10 में से) कमेंट में लिखें!🔔 रोज़ाना ऐसे ही तेज GK Quiz Tests के लिए ExamIQ को Subscribe करें।#shorts #gk #gkinhindi #generalknowledge #gkquiz #ssc #examiqbharat",
+      "publishedAt": "2026-12-31T09:33:31.000Z",
+      "ageHours": 3.1,
+      "isMature": false,
+      "durationSec": 62,
+      "isShort": false,
+      "views": 1,
+      "publicViews": 1,
+      "watchMinutes": 0,
+      "avdSec": 0,
+      "apvPct": 0,
+      "likes": 1,
+      "comments": 1,
+      "subsGained": 0,
+      "tags": [
+        "ExamIQ",
+        "GK Shorts",
+        "Shorts",
+        "general knowledge",
+        "gk in hindi",
+        "gk quiz",
+        "railway gk",
+        "ssc gk",
+        "static gk",
+        "upsc prelims"
+      ],
+      "titleStyle": "standard",
+      "durationBucket": "1-3m",
+      "topicCluster": "Static GK",
+      "pubHourIst": 14
+    },
+    {
+      "id": "9xFUZgAl2ao",
+      "title": "Indian History Part 12 | Indian History Question Answers | GK Questions Quiz #shorts",
+      "description": "🎯 Indian History Part 12 | Indian History Question Answers | GK Questions Quiz #shortsIndian History GK (2026) — दम है तो 10 में से 2 सही करके दिखाओ! SSC, Railway, Police व UPSC Prelims के लिए Rapid-Fire GK Test।💬 सवाल नंबर 10 का सही जवाब और अपना स्कोर (10 में से) कमेंट में लिखें!🔔 रोज़ाना ऐसे ही तेज GK Quiz Tests के लिए ExamIQ को Subscribe करें।#shorts #gk #gkinhindi #generalknowledge #gkquiz #ssc #examiqbharat",
+      "publishedAt": "2026-12-26T08:49:10.000Z",
+      "ageHours": 123.8,
+      "isMature": true,
+      "durationSec": 57,
+      "isShort": true,
+      "views": 3,
+      "publicViews": 3,
+      "watchMinutes": 0,
+      "avdSec": 7,
+      "apvPct": 13.9,
+      "likes": 0,
+      "comments": 1,
+      "subsGained": 0,
+      "tags": [
+        "ExamIQ",
+        "GK Shorts",
+        "Shorts",
+        "general knowledge",
+        "gk in hindi",
+        "gk quiz",
+        "indian history gk",
+        "railway gk",
+        "ssc gk",
+        "static gk",
+        "upsc prelims"
+      ],
+      "titleStyle": "standard",
+      "durationBucket": "45-60s",
+      "topicCluster": "History",
+      "pubHourIst": 13
+    },
+    {
+      "id": "xdyjMwG_4lQ",
+      "title": "General Science Part 22 | General Science Question Answers | GK Questions Quiz #shorts",
+      "description": "🎯 General Science Part 22 | General Science Question Answers | GK Questions Quiz #shortsGeneral Science (2026) — दम है तो 10 में से 2 सही करके दिखाओ! SSC, Railway, Police व UPSC Prelims के लिए Rapid-Fire GK Test।💬 सवाल नंबर 10 का सही जवाब और अपना स्कोर (10 में से) कमेंट में लिखें!🔔 रोज़ाना ऐसे ही तेज GK Quiz Tests के लिए ExamIQ को Subscribe करें।#shorts #gk #gkinhindi #generalknowledge #gkquiz #ssc #examiqbharat",
+      "publishedAt": "2026-12-10T01:40:00.000Z",
+      "ageHours": 515,
+      "isMature": true,
+      "durationSec": 57,
+      "isShort": true,
+      "views": 11,
+      "publicViews": 11,
+      "watchMinutes": 1,
+      "avdSec": 15,
+      "apvPct": 27.8,
+      "likes": 0,
+      "comments": 1,
+      "subsGained": 0,
+      "tags": [
+        "ExamIQ",
+        "GK Shorts",
+        "Shorts",
+        "general knowledge",
+        "general science",
+        "gk in hindi",
+        "gk quiz",
+        "railway gk",
+        "ssc gk",
+        "static gk",
+        "upsc prelims"
+      ],
+      "titleStyle": "standard",
+      "durationBucket": "45-60s",
+      "topicCluster": "General Science",
+      "pubHourIst": 6
+    },
+    {
+      "id": "UlOOsThJ3k0",
+      "title": "भारतीय भूगोल | GK Quiz #Shorts",
+      "description": "Test your knowledge with this GK quiz!",
+      "publishedAt": "2026-12-17T08:37:46.000Z",
+      "ageHours": 340,
+      "isMature": true,
+      "durationSec": 128,
+      "isShort": false,
+      "views": 13,
+      "publicViews": 18,
+      "watchMinutes": 8,
+      "avdSec": 75,
+      "apvPct": 59.1,
+      "likes": 1,
+      "comments": 0,
+      "subsGained": 0,
+      "tags": [
+        "Education",
+        "GK",
+        "India",
+        "Quiz"
+      ],
+      "titleStyle": "standard",
+      "durationBucket": "1-3m",
+      "topicCluster": "Geography",
+      "pubHourIst": 13
+    },
+    {
+      "id": "5yMd_2MLm1Y",
+      "title": "Static GK Part 8 | Static GK Question Answers | GK Questions Quiz #shorts",
+      "description": "🎯 Static GK Part 8 | Static GK Question Answers | GK Questions Quiz #shortsStatic GK (2026) — दम है तो 9 में से 2 सही करके दिखाओ! SSC, Railway, Police व UPSC Prelims के लिए Rapid-Fire GK Test।💬 सवाल नंबर 9 का सही जवाब और अपना स्कोर (9 में से) कमेंट में लिखें!🔔 रोज़ाना ऐसे ही तेज GK Quiz Tests के लिए ExamIQ को Subscribe करें।#shorts #gk #gkinhindi #generalknowledge #gkquiz #ssc #examiqbharat",
+      "publishedAt": "2026-12-10T17:00:14.000Z",
+      "ageHours": 499.6,
+      "isMature": true,
+      "durationSec": 59,
+      "isShort": true,
+      "views": 15,
+      "publicViews": 15,
+      "watchMinutes": 3,
+      "avdSec": 45,
+      "apvPct": 77.2,
+      "likes": 0,
+      "comments": 1,
+      "subsGained": 0,
+      "tags": [
+        "ExamIQ",
+        "GK Shorts",
+        "Shorts",
+        "general knowledge",
+        "gk in hindi",
+        "gk quiz",
+        "railway gk",
+        "ssc gk",
+        "static gk",
+        "upsc prelims"
+      ],
+      "titleStyle": "standard",
+      "durationBucket": "45-60s",
+      "topicCluster": "Static GK",
+      "pubHourIst": 22
+    }
+  ]
+}
